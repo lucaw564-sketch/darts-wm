@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:50:46.839Z",
+ "updated": "2026-12-16T22:59:34.891Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -423,7 +423,11 @@
   },
   "0-50": {
    "a": "Niko Springer",
-   "b": "Tom Bissell"
+   "b": "Tom Bissell",
+   "x": 3,
+   "y": 2,
+   "aa": 91.25,
+   "ab": 84.55
   },
   "0-51": {
    "a": "Brendan Dolan",
@@ -453,6 +457,9 @@
   },
   "1-24": {
    "b": "Alan Soutar"
+  },
+  "1-25": {
+   "a": "Niko Springer"
   },
   "1-26": {
    "a": "Ryan Searle"
