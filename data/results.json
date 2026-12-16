@@ -1,0 +1,520 @@
+{
+ "updated": "2026-12-16T22:50:46.839Z",
+ "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
+ "matches": {
+  "0-0": {
+   "a": "Luke Littler",
+   "b": "Christian Kist",
+   "x": 3,
+   "y": 0,
+   "aa": 102.1,
+   "ab": 91.75
+  },
+  "0-1": {
+   "a": "Maik Kuivenhoven",
+   "b": "Adam Sevada",
+   "x": 2,
+   "y": 3,
+   "aa": 83.49,
+   "ab": 87.51
+  },
+  "0-2": {
+   "a": "Joe Cullen",
+   "b": "Tommy Morris",
+   "x": 3,
+   "y": 1,
+   "aa": 96.96,
+   "ab": 91.54
+  },
+  "0-3": {
+   "a": "Scott Williams",
+   "b": "Jeffrey de Zwaan",
+   "x": 3,
+   "y": 0,
+   "aa": 93.59,
+   "ab": 85.27
+  },
+  "0-4": {
+   "a": "Chris Dobey",
+   "b": "Cor Dekker",
+   "x": 2,
+   "y": 3,
+   "aa": 96.58,
+   "ab": 91.98
+  },
+  "0-5": {
+   "a": "Ian White",
+   "b": "Kam Weng Cheng",
+   "x": 3,
+   "y": 0,
+   "aa": 96.39,
+   "ab": 85.97
+  },
+  "0-6": {
+   "a": "Kevin Doets",
+   "b": "Dawid Herberg",
+   "x": 3,
+   "y": 0,
+   "aa": 84.45,
+   "ab": 74.1,
+   "fb": "POL"
+  },
+  "0-7": {
+   "a": "Connor Scutt",
+   "b": "Carl Wilson",
+   "x": 3,
+   "y": 1,
+   "aa": 100.1,
+   "ab": 80.76
+  },
+  "1-0": {
+   "a": "Luke Littler",
+   "b": "Adam Sevada"
+  },
+  "1-1": {
+   "a": "Joe Cullen",
+   "b": "Scott Williams"
+  },
+  "1-2": {
+   "a": "Cor Dekker",
+   "b": "Ian White"
+  },
+  "1-3": {
+   "a": "Kevin Doets",
+   "b": "Connor Scutt"
+  },
+  "0-8": {
+   "a": "James Wade",
+   "b": "Beau Greaves",
+   "x": 0,
+   "y": 3,
+   "aa": 83.34,
+   "ab": 94.81
+  },
+  "0-9": {
+   "a": "Gabriel Clemens",
+   "b": "Mal Cuming",
+   "x": 3,
+   "y": 2,
+   "aa": 89.86,
+   "ab": 92.18
+  },
+  "0-10": {
+   "a": "Cameron Menzies",
+   "b": "Jack Drayton",
+   "x": 0,
+   "y": 3,
+   "aa": 88.57,
+   "ab": 89.84
+  },
+  "0-11": {
+   "a": "Jeffrey de Graaf",
+   "b": "David Fidler",
+   "x": 3,
+   "y": 0,
+   "aa": 94.98,
+   "ab": 86.31
+  },
+  "0-12": {
+   "a": "Nathan Aspinall",
+   "b": "Jimmy van Schie"
+  },
+  "0-13": {
+   "a": "Callan Rydz",
+   "b": "Kaya Baysal",
+   "x": 3,
+   "y": 0,
+   "aa": 93.24,
+   "ab": 92.91
+  },
+  "0-14": {
+   "a": "Rob Cross",
+   "b": "Derek Coulson",
+   "x": 3,
+   "y": 0,
+   "aa": 97.11,
+   "ab": 89.81
+  },
+  "0-15": {
+   "a": "Ricardo Pietreczko",
+   "b": "Daniel Klose"
+  },
+  "1-4": {
+   "a": "Beau Greaves",
+   "b": "Gabriel Clemens"
+  },
+  "1-5": {
+   "a": "Jack Drayton",
+   "b": "Jeffrey de Graaf"
+  },
+  "1-6": {
+   "b": "Callan Rydz"
+  },
+  "1-7": {
+   "a": "Rob Cross"
+  },
+  "0-16": {
+   "a": "Luke Humphries",
+   "b": "Owen Bates",
+   "x": 3,
+   "y": 0,
+   "aa": 96.76,
+   "ab": 91.84
+  },
+  "0-17": {
+   "a": "Bradley Brooks",
+   "b": "Paul Krohne"
+  },
+  "0-18": {
+   "a": "William O’Connor",
+   "b": "Lihao Wen"
+  },
+  "0-19": {
+   "a": "Ritchie Edhouse",
+   "b": "Darius Labanauskas"
+  },
+  "0-20": {
+   "a": "Josh Rock",
+   "b": "Adam Gawlas",
+   "x": 1,
+   "y": 3,
+   "aa": 86.97,
+   "ab": 89.9
+  },
+  "0-21": {
+   "a": "James Hurrell",
+   "b": "Charlie Manby",
+   "x": 2,
+   "y": 3,
+   "aa": 90.5,
+   "ab": 90.69
+  },
+  "0-22": {
+   "a": "Jermaine Wattimena",
+   "b": "Jesús Sálate"
+  },
+  "0-23": {
+   "a": "Ricky Evans",
+   "b": "Darryl Pilgrim"
+  },
+  "1-8": {
+   "a": "Luke Humphries"
+  },
+  "1-10": {
+   "a": "Adam Gawlas",
+   "b": "Charlie Manby"
+  },
+  "0-24": {
+   "a": "Jonny Clayton",
+   "b": "Joe Hunt",
+   "x": 2,
+   "y": 3,
+   "aa": 93.62,
+   "ab": 87.45
+  },
+  "0-25": {
+   "a": "Cristo Reyes",
+   "b": "Archie Self",
+   "x": 1,
+   "y": 3,
+   "aa": 86.46,
+   "ab": 88.31
+  },
+  "0-26": {
+   "a": "Andrew Gilding",
+   "b": "Lok Yin Lee",
+   "x": 3,
+   "y": 0,
+   "aa": 96.58,
+   "ab": 84.91
+  },
+  "0-27": {
+   "a": "Kim Huybrechts",
+   "b": "Haruki Muramatsu",
+   "x": 0,
+   "y": 3,
+   "aa": 86.93,
+   "ab": 92.46
+  },
+  "0-28": {
+   "a": "Martin Schindler",
+   "b": "Mario Vandenbogaerde"
+  },
+  "0-29": {
+   "a": "Karel Sedláček",
+   "b": "David Munyua",
+   "x": 3,
+   "y": 0,
+   "aa": 80.93,
+   "ab": 76.27
+  },
+  "0-30": {
+   "a": "Krzysztof Ratajski",
+   "b": "Jim Long"
+  },
+  "0-31": {
+   "a": "Sebastian Białecki",
+   "b": "Christian Perez",
+   "x": 1,
+   "y": 3,
+   "aa": 89.7,
+   "ab": 93.1
+  },
+  "1-12": {
+   "a": "Joe Hunt",
+   "b": "Archie Self"
+  },
+  "1-13": {
+   "a": "Andrew Gilding",
+   "b": "Haruki Muramatsu"
+  },
+  "1-14": {
+   "b": "Karel Sedláček"
+  },
+  "1-15": {
+   "b": "Christian Perez"
+  },
+  "0-32": {
+   "a": "Gian van Veen",
+   "b": "Fred Krueger",
+   "x": 3,
+   "y": 0,
+   "aa": 100.95,
+   "ab": 78.02
+  },
+  "0-33": {
+   "a": "Peter Wright",
+   "b": "Henry Coates"
+  },
+  "0-34": {
+   "a": "Daryl Gurney",
+   "b": "Andras Borbely",
+   "x": 3,
+   "y": 0,
+   "aa": 88.41,
+   "ab": 82.9
+  },
+  "0-35": {
+   "a": "Mensur Suljovic",
+   "b": "Stef Kosters"
+  },
+  "0-36": {
+   "a": "Danny Noppert",
+   "b": "Brayden Hall"
+  },
+  "0-37": {
+   "a": "Justin Hood",
+   "b": "Daniel Larsson",
+   "x": 3,
+   "y": 1,
+   "aa": 93.6,
+   "ab": 86.8
+  },
+  "0-38": {
+   "a": "Gary Anderson",
+   "b": "Jurjen van der Velde",
+   "x": 3,
+   "y": 0,
+   "aa": 93.94,
+   "ab": 77.89
+  },
+  "0-39": {
+   "a": "Michael Smith",
+   "b": "Brody Klinge",
+   "x": 3,
+   "y": 0,
+   "aa": 105.98,
+   "ab": 89.3
+  },
+  "1-16": {
+   "a": "Gian van Veen"
+  },
+  "1-17": {
+   "a": "Daryl Gurney"
+  },
+  "1-18": {
+   "b": "Justin Hood"
+  },
+  "1-19": {
+   "a": "Gary Anderson",
+   "b": "Michael Smith"
+  },
+  "0-40": {
+   "a": "Ross Smith",
+   "b": "Rusty-Jake Rodriguez",
+   "x": 3,
+   "y": 1,
+   "aa": 99.47,
+   "ab": 90.57
+  },
+  "0-41": {
+   "a": "Rob Owen",
+   "b": "David Cameron",
+   "x": 3,
+   "y": 0,
+   "aa": 104.01,
+   "ab": 92.53
+  },
+  "0-42": {
+   "a": "Niels Zonneveld",
+   "b": "Gary Mawson",
+   "x": 3,
+   "y": 0,
+   "aa": 97.73,
+   "ab": 86.42
+  },
+  "0-43": {
+   "a": "Madars Razma",
+   "b": "Paolo Nebrida",
+   "x": 1,
+   "y": 3,
+   "aa": 85.23,
+   "ab": 87.22
+  },
+  "0-44": {
+   "a": "Stephen Bunting",
+   "b": "Motomu Sakai"
+  },
+  "0-45": {
+   "a": "Lukas Wenig",
+   "b": "Vicky Pruim",
+   "x": 3,
+   "y": 0,
+   "aa": 82.42,
+   "ab": 75.31
+  },
+  "0-46": {
+   "a": "Dirk van Duijvenbode",
+   "b": "Rudie van Staden"
+  },
+  "0-47": {
+   "a": "Raymond van Barneveld",
+   "b": "Gemma Hayter",
+   "x": 3,
+   "y": 1,
+   "aa": 84.73,
+   "ab": 72.82
+  },
+  "1-20": {
+   "a": "Ross Smith",
+   "b": "Robert Owen"
+  },
+  "1-21": {
+   "a": "Niels Zonneveld",
+   "b": "Paolo Nebrida"
+  },
+  "1-22": {
+   "b": "Lukas Wenig"
+  },
+  "1-23": {
+   "b": "Raymond van Barneveld"
+  },
+  "0-48": {
+   "a": "Gerwyn Price",
+   "b": "Raymond Smith"
+  },
+  "0-49": {
+   "a": "Alan Soutar",
+   "b": "Alexander Merkx",
+   "x": 3,
+   "y": 0,
+   "aa": 96.69,
+   "ab": 89.03
+  },
+  "0-50": {
+   "a": "Niko Springer",
+   "b": "Tom Bissell"
+  },
+  "0-51": {
+   "a": "Brendan Dolan",
+   "b": "Ryuta Arihara",
+   "fa": "IRL"
+  },
+  "0-52": {
+   "a": "Ryan Searle",
+   "b": "Tom Sykes",
+   "x": 3,
+   "y": 2,
+   "aa": 95.96,
+   "ab": 100.3
+  },
+  "0-53": {
+   "a": "Mickey Mansell",
+   "b": "Cam Crabtree",
+   "fa": "IRL"
+  },
+  "0-54": {
+   "a": "Luke Woodhouse",
+   "b": "Ben Robb"
+  },
+  "0-55": {
+   "a": "Richard Veenstra",
+   "b": "Man Lok Leung"
+  },
+  "1-24": {
+   "b": "Alan Soutar"
+  },
+  "1-26": {
+   "a": "Ryan Searle"
+  },
+  "0-56": {
+   "a": "Michael van Gerwen",
+   "b": "Jose Marques"
+  },
+  "0-57": {
+   "a": "Keane Barry",
+   "b": "Fallon Sherrock"
+  },
+  "0-58": {
+   "a": "Ryan Joyce",
+   "b": "Leon Weber"
+  },
+  "0-59": {
+   "a": "Mike De Decker",
+   "b": "Nitin Kumar"
+  },
+  "0-60": {
+   "a": "Wessel Nijman",
+   "b": "Jamai van den Herik",
+   "x": 3,
+   "y": 2,
+   "aa": 95.55,
+   "ab": 93.05
+  },
+  "0-61": {
+   "a": "Max Hopp",
+   "b": "Greg Ritchie",
+   "x": 3,
+   "y": 2,
+   "aa": 97.73,
+   "ab": 93.94
+  },
+  "0-62": {
+   "a": "Damon Heta",
+   "b": "Anton Ostlund",
+   "x": 3,
+   "y": 2,
+   "aa": 92.09,
+   "ab": 86.92
+  },
+  "0-63": {
+   "a": "Dave Chisnall",
+   "b": "Lisa Ashton"
+  },
+  "1-30": {
+   "a": "Wessel Nijman",
+   "b": "Max Hopp"
+  },
+  "1-31": {
+   "a": "Damon Heta"
+  }
+ },
+ "hc": {
+  "v": 170,
+  "by": [
+   "Scott Williams",
+   "Chris Dobey",
+   "Jonny Clayton"
+  ]
+ }
+}
