@@ -1,0 +1,57 @@
+name: Ergebnisse aktualisieren und Website bereitstellen
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # alle 15 Minuten (GitHub kann sich um einige Minuten verspäten)
+  push:
+    branches: [main]          # nach jeder Änderung an der App
+  workflow_dispatch:          # zusätzlich per Knopfdruck im Reiter "Actions"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ergebnisse von Wikipedia lesen
+        id: read
+        run: |
+          node scripts/update.mjs || echo "Wikipedia nicht lesbar, alter Stand bleibt."
+          if git diff --quiet data/results.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Neue Ergebnisse speichern
+        if: steps.read.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/results.json
+          git commit -m "Ergebnisse aktualisiert"
+          git push
+
+      - name: Website vorbereiten
+        if: steps.read.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Website veröffentlichen
+        id: deploy
+        if: steps.read.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v4
