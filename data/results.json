@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:50:48.914Z",
+ "updated": "2026-12-17T23:26:57.707Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -576,7 +576,26 @@
   },
   "0-23": {
    "a": "Ricky Evans",
-   "b": "Darryl Pilgrim"
+   "b": "Darryl Pilgrim",
+   "x": 3,
+   "y": 0,
+   "aa": 88.27,
+   "ab": 86.1,
+   "no": 48,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "1-8": {
    "a": "Luke Humphries",
@@ -590,7 +609,8 @@
    "b": "Charlie Manby"
   },
   "1-11": {
-   "a": "Jermaine Wattimena"
+   "a": "Jermaine Wattimena",
+   "b": "Ricky Evans"
   },
   "0-24": {
    "a": "Jonny Clayton",
@@ -1432,7 +1452,8 @@
   "by": [
    "Scott Williams",
    "Chris Dobey",
-   "Jonny Clayton"
+   "Jonny Clayton",
+   "Ricky Evans"
   ]
  }
 }
