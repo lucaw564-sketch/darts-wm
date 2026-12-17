@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:15:06.468Z",
+ "updated": "2026-12-17T22:50:48.914Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1160,7 +1160,34 @@
   },
   "0-48": {
    "a": "Gerwyn Price",
-   "b": "Raymond Smith"
+   "b": "Raymond Smith",
+   "x": 2,
+   "y": 3,
+   "aa": 90.11,
+   "ab": 92.52,
+   "no": 47,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
   },
   "0-49": {
    "a": "Alan Soutar",
@@ -1268,6 +1295,7 @@
    "b": "Man Lok Leung"
   },
   "1-24": {
+   "a": "Raymond Smith",
    "b": "Alan Soutar"
   },
   "1-25": {
