@@ -121,10 +121,62 @@ function checkout(text) {
   return { v: +v[1], by };
 }
 
+// Namen vergleichbar machen (Akzente, Apostrophe, Groß/klein)
+const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`]/g, "'").replace(/ł/g, 'l').toLowerCase().trim();
+
+// Spielplan-Tabellen: Spielnummer, Spieler und Satzergebnisse (Legs pro Satz)
+function schedule(text) {
+  const a = text.indexOf('==Schedule=='), b = text.indexOf('==Draw==');
+  if (a < 0 || b < 0) return [];
+  const rows = [];
+  for (const line of text.slice(a, b).split('\n')) {
+    const no = line.match(/^\|\s*'''(\d{1,3})'''/);
+    if (!no) continue;
+    const cells = line.split('||').map(c => c.trim());
+    const si = cells.findIndex(c => /dart score/.test(c));
+    if (si < 1) continue;
+    const name = c => clean(c.replace(/\s+\d{2,3}\.\d{1,2}\s*$/, '')).replace(/\s+\d{2,3}\.\d{1,2}$/, '');
+    const sets = cells.slice(si + 1).map(c => c.match(/dart score\|(\d+)\|(\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
+    rows.push({ no: +no[1], p1: name(cells[si - 1]), p2: name(cells[si + 1] || ''), sets });
+  }
+  return rows;
+}
+
+// Turnierbericht: Sätze, in denen beide Spieler vorkommen (englisch, von Wikipedia)
+function report(text) {
+  const a = text.indexOf('==Summary=='), b = text.indexOf('==Schedule==');
+  if (a < 0 || b < 0) return [];
+  const plain = text.slice(a, b)
+    .replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '')
+    .replace(/\{\{[^{}]*\}\}/g, '').replace(/^=+.*=+$/gm, '');
+  return clean(plain).split(/(?<=[.!?]["”]?)\s+(?=[A-Z„"])/).map(s => s.trim()).filter(s => s.length > 20);
+}
+
 const text = await loadWikitext();
 const matches = parse(text);
 const r1 = Object.keys(matches).filter(k => k.startsWith('0-') && matches[k].a && matches[k].b).length;
 if (r1 < 64) throw new Error(`Nur ${r1} Erstrunden-Spiele erkannt, Datei bleibt unverändert`);
+
+// Satzergebnisse und Spielnummer den Spielen im Turnierbaum zuordnen
+const sentences = report(text);
+const last = n => norm(n).split(' ').slice(-1)[0];
+for (const row of schedule(text)) {
+  const [p1, p2] = [norm(row.p1), norm(row.p2)];
+  for (const m of Object.values(matches)) {
+    const [a, b] = [norm(m.a), norm(m.b)];
+    if (!a || !b) continue;
+    const same = a === p1 && b === p2, swap = a === p2 && b === p1;
+    if (!same && !swap) continue;
+    m.no = row.no;
+    if (m.x !== undefined && row.sets.length) m.sets = swap ? row.sets.map(([x, y]) => [y, x]) : row.sets;
+  }
+}
+for (const m of Object.values(matches)) {
+  if (m.x === undefined || !m.a || !m.b) continue;
+  const la = last(m.a), lb = last(m.b);
+  const hit = sentences.filter(s => { const n = norm(s); return n.includes(la) && n.includes(lb); });
+  if (hit.length) m.txt = hit.join(' ').slice(0, 900);
+}
 
 const next = { matches, hc: checkout(text) };
 let old = null;
