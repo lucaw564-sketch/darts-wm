@@ -1,5 +1,5 @@
 // Offline-Speicher: App-Dateien aus dem Cache, Ergebnisse immer frisch aus dem Netz
-const CACHE = 'dwm27-v3';
+const CACHE = 'dwm27-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'data/results.json', 'js/wiki.js'];
 
 self.addEventListener('install', e => {
@@ -14,10 +14,19 @@ self.addEventListener('fetch', e => {
   // Eigene Dateien (Seite, Programmteile, Ergebnisse): zuerst Netz, sonst gespeicherte Version
   if (url.origin === location.origin && !url.pathname.includes('/icons/')) {
     const key = e.request.mode === 'navigate' ? 'index.html' : url.pathname.endsWith('results.json') ? 'data/results.json' : e.request;
-    e.respondWith(fetch(e.request).then(r => {
+    const net = fetch(e.request).then(r => {
       if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
       return r;
-    }).catch(() => caches.match(key, { ignoreSearch: true })));
+    });
+    const saved = () => caches.match(key, { ignoreSearch: true });
+    // Höchstens 6 Sekunden aufs Netz warten (Funkloch), dann die gespeicherte Version zeigen
+    e.respondWith(new Promise(done => {
+      let over = false;
+      const finish = r => { if (!over && r) { over = true; done(r); } };
+      const t = setTimeout(() => saved().then(finish), 6000);
+      net.then(r => { clearTimeout(t); finish(r); })
+         .catch(() => saved().then(c => finish(c || Response.error())));
+    }));
     return;
   }
   // Wikipedia nie zwischenspeichern

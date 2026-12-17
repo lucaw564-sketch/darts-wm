@@ -542,41 +542,53 @@ function applyData(j){
 }
 // Zuerst direkt bei Wikipedia (dort werden die Ergebnisse meist Minuten nach Spielende eingetragen),
 // sonst die von GitHub vorbereitete Datei data/results.json.
-const WIKI='https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content|timestamp&rvslots=main&format=json&formatversion=2&origin=*&titles=';
+const WIKI='https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content|timestamp&rvslots=main&format=json&formatversion=2&redirects=1&origin=*&titles=';
+// Jede Anfrage bricht nach spätestens 15 Sekunden ab, damit nichts hängen bleibt
+function get(url){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ return fetch(url,{cache:'no-store',signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(t));
+}
 let wikiMod=null;
 async function fromWiki(){
  const wiki=wikiMod=wikiMod||await import('./js/wiki.js');
- const r=await fetch(WIKI+wiki.PAGE+'&t='+Date.now(),{cache:'no-store'});
- if(!r.ok)throw new Error(r.status);
- const rev=(await r.json())?.query?.pages?.[0]?.revisions?.[0];
+ const rev=(await get(WIKI+wiki.PAGE+'&t='+Date.now()))?.query?.pages?.[0]?.revisions?.[0];
  const text=rev?.slots?.main?.content;if(!text)throw new Error('leer');
  return {updated:rev.timestamp,...wiki.build(text)};
 }
-async function fromFile(){
- const r=await fetch('data/results.json?t='+Date.now(),{cache:'no-store'});
- if(!r.ok)throw new Error(r.status);
- return r.json();
+const fromFile=()=>get('data/results.json?t='+Date.now());
+const playedIn=j=>Object.values(j&&j.matches||{}).filter(d=>Number.isInteger(d&&d.x)).length;
+let busy=false,okAt=null;
+try{const t=localStorage.getItem('dwm27-ok');if(t)okAt=new Date(+t)}catch(e){}
+function use(j){
+ const txt=JSON.stringify({matches:j.matches,hc:j.hc});
+ if(txt!==lastJson){applyData(j);redraw();lastJson=txt;try{localStorage.setItem('dwm27-data',txt)}catch(e){}}
 }
-const playedIn=j=>Object.values(j.matches||{}).filter(d=>Number.isInteger(d&&d.x)).length;
+// Zuletzt gespeicherten Stand sofort zeigen
+try{const c=localStorage.getItem('dwm27-data');if(c)use(JSON.parse(c))}catch(e){}
 async function load(manual){
- ubtn.disabled=true;if(manual)status('Lade Ergebnisse …',1);
- const [w,f]=await Promise.allSettled([fromWiki(),fromFile()]);
- // Den Stand mit mehr fertigen Spielen nehmen (bei Gleichstand Wikipedia)
- let j=null;
- if(w.status==='fulfilled')j=w.value;
- if(f.status==='fulfilled'&&(!j||playedIn(f.value)>playedIn(j)))j=f.value;
- if(j){
-  const txt=JSON.stringify({matches:j.matches,hc:j.hc});
-  if(txt!==lastJson){lastJson=txt;applyData(j);try{localStorage.setItem('dwm27-data',txt)}catch(e){}redraw()}
-  status('Aktuell · zuletzt geprüft '+tm(new Date())+' Uhr',0);
- }else status(navigator.onLine===false?'Offline: zuletzt gespeicherter Stand':'Ergebnisse konnten nicht geladen werden',0);
- ubtn.disabled=false;
+ if(busy)return;busy=true;ubtn.disabled=true;if(manual)status('Lade Ergebnisse …',1);
+ try{
+  const [w,f]=await Promise.allSettled([fromWiki(),fromFile()]);
+  // Den Stand mit mehr fertigen Spielen zuerst nehmen (bei Gleichstand Wikipedia), sonst den anderen
+  const c=[w,f].filter(x=>x.status==='fulfilled').map(x=>x.value).filter(j=>j&&j.matches);
+  c.sort((x,y)=>playedIn(y)-playedIn(x));
+  let ok=false;
+  for(const j of c){try{use(j);ok=true;break}catch(e){console.warn('Daten nicht nutzbar',e)}}
+  if(!ok)throw new Error('keine Quelle');
+  okAt=new Date();try{localStorage.setItem('dwm27-ok',+okAt)}catch(e){}
+  status('Aktuell · zuletzt geprüft '+tm(okAt)+' Uhr',0);
+ }catch(e){
+  const when=okAt?' · Stand von '+(bDate(okAt)===bDate(new Date())?'':fmtShort(okAt)+', ')+tm(okAt)+' Uhr':'';
+  status((navigator.onLine===false?'Offline':'Keine Verbindung, neuer Versuch gleich')+when,0);
+ }finally{busy=false;ubtn.disabled=false}
 }
-try{const c=localStorage.getItem('dwm27-data');if(c){lastJson=c;applyData(JSON.parse(c));redraw()}}catch(e){}
 ubtn.addEventListener('click',()=>load(true));
 load(false);
 setInterval(()=>{if(!document.hidden)load(false)},2*6e4);
+// Beim Zurückkehren in die App, nach einem Funkloch und beim Wiederöffnen sofort neu laden
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
+addEventListener('online',()=>load(false));
+addEventListener('pageshow',e=>{if(e.persisted)load(false)});
 
 // ===== Als App installieren =====
 const ib=$('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
