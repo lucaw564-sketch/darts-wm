@@ -249,7 +249,7 @@ a{color:var(--redt)}
 
 <details>
  <summary>So kommen die Ergebnisse in die App</summary>
- <p class="note">Ein kleines Programm prüft alle 15 Minuten die Wikipedia-Seite zur WM, auf der Fans Ergebnisse und Averages meist wenige Minuten nach Spielende eintragen. Neue Ergebnisse speichert es auf dieser Website. Die App lädt sie beim Öffnen und danach alle 3 Minuten. Übernommen werden nur gültige Endstände: Der Sieger braucht genau die nötige Satzzahl. Ohne Internet zeigt die App den zuletzt geladenen Stand.</p>
+ <p class="note">Die App liest die Wikipedia-Seite zur WM direkt, beim Öffnen und danach alle 2 Minuten. Dort tragen Fans Ergebnisse und Averages meist wenige Minuten nach Spielende ein. Klappt das nicht, nimmt sie den Stand, den ein kleines Programm regelmäßig auf dieser Website speichert. Übernommen werden nur gültige Endstände: Der Sieger braucht genau die nötige Satzzahl. Ohne Internet zeigt die App den zuletzt geladenen Stand.</p>
  <p class="note">Quelle der Ergebnisse: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia</a>. Spielplan nach <a href="https://www.sportschau.de/darts/der-spielplan-der-darts-wm,spielplan-darts-wm-100.html">Sportschau</a> und <a href="https://www.wettfreunde.net/sportwetten-news/darts-wm-2027-spielplan-sessions-uhrzeiten/">wettfreunde.net</a>. Zeiten in deutscher Zeit; angegeben ist der Beginn der Session, die Spiele laufen danach nacheinander.</p>
 </details>
 </main>
@@ -523,7 +523,7 @@ $('q2').addEventListener('input',vSpieler);
 addEventListener('hashchange',show);
 board();vTop();show();
 
-// ===== Ergebnisse aus data/results.json =====
+// ===== Ergebnisse laden =====
 const ust=$('ust'),ubtn=$('ubtn');
 const status=(txt,busy)=>{ust.innerHTML=`<span class="dot${busy?' busy':''}"></span>`;ust.append(txt)};
 const tm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',...TZ});
@@ -540,22 +540,42 @@ function applyData(j){
  const hc=j.hc;if(hc&&Number.isInteger(hc.v)&&hc.v<=170&&Array.isArray(hc.by))HC={v:hc.v,by:hc.by.map(String).slice(0,4)};
  return n;
 }
+// Zuerst direkt bei Wikipedia (dort werden die Ergebnisse meist Minuten nach Spielende eingetragen),
+// sonst die von GitHub vorbereitete Datei data/results.json.
+const WIKI='https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content|timestamp&rvslots=main&format=json&formatversion=2&origin=*&titles=';
+let wikiMod=null;
+async function fromWiki(){
+ const wiki=wikiMod=wikiMod||await import('./js/wiki.js');
+ const r=await fetch(WIKI+wiki.PAGE+'&t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw new Error(r.status);
+ const rev=(await r.json())?.query?.pages?.[0]?.revisions?.[0];
+ const text=rev?.slots?.main?.content;if(!text)throw new Error('leer');
+ return {updated:rev.timestamp,...wiki.build(text)};
+}
+async function fromFile(){
+ const r=await fetch('data/results.json?t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw new Error(r.status);
+ return r.json();
+}
+const playedIn=j=>Object.values(j.matches||{}).filter(d=>Number.isInteger(d&&d.x)).length;
 async function load(manual){
  ubtn.disabled=true;if(manual)status('Lade Ergebnisse …',1);
- try{
-  const r=await fetch('data/results.json?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error(r.status);
-  const txt=await r.text();const j=JSON.parse(txt);
+ const [w,f]=await Promise.allSettled([fromWiki(),fromFile()]);
+ // Den Stand mit mehr fertigen Spielen nehmen (bei Gleichstand Wikipedia)
+ let j=null;
+ if(w.status==='fulfilled')j=w.value;
+ if(f.status==='fulfilled'&&(!j||playedIn(f.value)>playedIn(j)))j=f.value;
+ if(j){
+  const txt=JSON.stringify({matches:j.matches,hc:j.hc});
   if(txt!==lastJson){lastJson=txt;applyData(j);try{localStorage.setItem('dwm27-data',txt)}catch(e){}redraw()}
-  const u=j.updated?new Date(j.updated):null;
-  status(u?'Neueste Ergebnisse: '+(bDate(u)===bDate(new Date())?'heute':fmtShort(u))+', '+tm(u)+' Uhr':'Ergebnisse geladen',0);
- }catch(e){status(navigator.onLine===false?'Offline: zuletzt gespeicherter Stand':'Ergebnisse konnten nicht geladen werden',0)}
+  status('Aktuell · zuletzt geprüft '+tm(new Date())+' Uhr',0);
+ }else status(navigator.onLine===false?'Offline: zuletzt gespeicherter Stand':'Ergebnisse konnten nicht geladen werden',0);
  ubtn.disabled=false;
 }
 try{const c=localStorage.getItem('dwm27-data');if(c){lastJson=c;applyData(JSON.parse(c));redraw()}}catch(e){}
 ubtn.addEventListener('click',()=>load(true));
 load(false);
-setInterval(()=>{if(!document.hidden)load(false)},3*6e4);
+setInterval(()=>{if(!document.hidden)load(false)},2*6e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
 
 // ===== Als App installieren =====
