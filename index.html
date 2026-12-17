@@ -152,6 +152,38 @@ footer{background:var(--dark);color:#d9cfc8;font-size:14px}
 footer .wrap{padding-block:18px}
 .inst{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:18px}
 .inst[hidden]{display:none}
+[data-m]{cursor:pointer}
+.sb[data-m]:hover .score{outline:2px solid var(--red);outline-offset:2px}
+.bm .bt{display:block;padding:3px 9px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,6,7,.6)}
+.dtop{background:var(--band);color:#fff;padding:14px 16px 12px;display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;z-index:1}
+.dtop h2{margin:0;font-size:26px}
+.dtop p{margin:2px 0 0;font-size:14px;opacity:.9}
+.dtop button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer;flex:none}
+.dbody{padding:14px 16px 20px;display:grid;gap:16px}
+.dbody .big .sb{cursor:default}
+.dbody h3{font-size:19px;margin-bottom:8px}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:4.2em 1.6em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-size:15px}
+.set b{text-align:center;font:700 18px "Barlow Condensed",sans-serif}
+.set .w{color:var(--redt)}
+.duo{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--chip)}
+.duo i{display:block;height:100%}
+.duo .l{background:var(--red)}.duo .r{background:light-dark(#3a3335,#8d8386)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:15px}
+.cmp .v{font:700 20px "Barlow Condensed",sans-serif}
+.cmp .k{color:var(--mute);font-size:13px;text-align:center}
+.prob{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 17px "Barlow Condensed",sans-serif;color:#fff}
+.prob span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;min-width:3.4em}
+.prob .l{background:var(--red)}.prob .r{background:light-dark(#3a3335,#6d6366);justify-content:flex-end}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.hist{font-size:14px;display:grid;gap:4px}
+.hist div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:4px}
+.rep{font-size:15px;line-height:1.5;margin:0;border-left:3px solid var(--red);padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.links a.yt{background:var(--red);border-color:var(--red);color:#fff}
 .inst img{border-radius:10px;flex:none}
 .inst span{flex:1}
 .inst .x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px}
@@ -221,6 +253,7 @@ a{color:var(--redt)}
  <p class="note">Quelle der Ergebnisse: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia</a>. Spielplan nach <a href="https://www.sportschau.de/darts/der-spielplan-der-darts-wm,spielplan-darts-wm-100.html">Sportschau</a> und <a href="https://www.wettfreunde.net/sportwetten-news/darts-wm-2027-spielplan-sessions-uhrzeiten/">wettfreunde.net</a>. Zeiten in deutscher Zeit; angegeben ist der Beginn der Session, die Spiele laufen danach nacheinander.</p>
 </details>
 </main>
+<dialog id="dlg" aria-labelledby="dh"><div id="dc"></div></dialog>
 <footer><div class="wrap">Darts-WM 2027 · Inoffizielle Übersicht, keine Verbindung zur PDC.</div></footer>
 
 <script>
@@ -302,6 +335,10 @@ const fmtDay=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month
 const bDate=d=>d.toLocaleDateString('sv-SE',TZ);
 const isLive=s=>{const n=new Date();return n>=s.at&&n-s.at<5*36e5&&s.list.some(m=>!played(m))};
 const sname=s=>(+s.t.slice(0,2)<17?'Nachmittag':'Abend');
+// Ungefähre Anfangszeit: erstes Spiel 15 Min. nach Sessionbeginn, danach typische Spieldauer je Runde
+const DUR=[60,60,75,75,100,110,120];
+const est=m=>{if(!m.ses)return null;let t=+m.ses.at+15*6e4;for(const x of m.ses.list){if(x===m)break;t+=DUR[x.r]*6e4}return new Date(t)};
+const hm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',...TZ});
 
 // Favoriten
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('dwm27-fav')||'[]'))}catch(e){}
@@ -323,9 +360,9 @@ function sb(m,opt={}){
  let tag;
  if(d)tag='Endstand';
  else if(m.ses&&isLive(m.ses)&&m.ses.list.find(x=>!played(x))===m)tag='<span class="live-tag">Jetzt dran</span>';
- else if(m.ses)tag=(opt.day?'':fmtShort(m.ses.at)+', ')+(m.ord===1?'ab '+m.ses.t:m.ord+'. Spiel');
+ else if(m.ses)tag=(opt.day?'':fmtShort(m.ses.at)+', ')+'ca. '+hm(est(m))+' Uhr';
  const score=d?`<div class="score"><span class="${m.x>m.y?'w':''}">${m.x}</span>:<span class="${m.y>m.x?'w':''}">${m.y}</span></div>`:`<div class="score open">vs</div>`;
- return `<div class="sb${isF?' fav':''}">${side(a,m,0)}<div class="mid">${score}<div class="tag">${tag||''}</div></div>${side(b,m,1)}</div>`+(opt.meta?`<div class="meta">${RN[m.r]} · Best of ${BO[m.r]} Sätze${m.ses?' · '+fmtDay(m.ses.at)+', '+sname(m.ses)+' ab '+m.ses.t+' Uhr':''}</div>`:'');
+ return `<div class="sb${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" aria-label="Details: ${esc(a?a.n:'offen')} gegen ${esc(b?b.n:'offen')}">${side(a,m,0)}<div class="mid">${score}<div class="tag">${tag||''}</div></div>${side(b,m,1)}</div>`+(opt.meta?`<div class="meta">${RN[m.r]} · Best of ${BO[m.r]} Sätze${m.ses?' · '+fmtDay(m.ses.at)+(d?'':', ca. '+hm(est(m))+' Uhr'):''} · Antippen für Details</div>`:'');
 }
 const fmtShort=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric',...TZ});
 
@@ -368,7 +405,7 @@ function vDays(){
 let qd=0;try{qd=+(localStorage.getItem('dwm27-q')||0)}catch(e){}
 function bm(m){const a=pa(m),b=pb(m),w=win(m),d=played(m),isF=[a,b].some(p=>p&&fav.has(p.n));
  const one=(p,sc,f)=>p?`<div class="${d?(w===p?'w':'l'):''}"><span class="${p.c==='GER'?'ger':''}">${p.s?'<small>'+p.s+'</small> ':''}${esc(p.n)}</span><b>${sc??''}</b></div>`:`<div><span class="o">${esc(cand(f))}</span></div>`;
- return `<div class="bm${isF?' fav':''}" title="${m.ses?esc(fmtDay(m.ses.at)+', ab '+m.ses.t+' Uhr'):''}">${one(a,m.x,m.fa)}${one(b,m.y,m.fb)}</div>`}
+ return `<div class="bm${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" title="${m.ses?esc(fmtDay(m.ses.at)+', ca. '+hm(est(m))+' Uhr'):''}">${one(a,m.x,m.fa)}${one(b,m.y,m.fb)}${!d&&m.ses?`<small class="bt">${esc(fmtShort(m.ses.at))}, ca. ${hm(est(m))}</small>`:''}</div>`}
 function vBaum(){
  const names=['Viertel 1 · Littler','Viertel 2 · Humphries','Viertel 3 · van Veen','Viertel 4 · Price'];
  $('qsel').innerHTML=names.map((n,k)=>`<button class="chip" data-q="${k}" aria-pressed="${qd===k}">${n}</button>`).join('');
@@ -428,6 +465,42 @@ function board(){
  $('board').innerHTML=s;
 }
 
+// ===== Detailansicht =====
+const prior=p=>p.s?97.5-0.22*(p.s-1):88.5;
+const avgsOf=p=>ALL.filter(m=>played(m)&&(pa(m)===p?m.aa:pb(m)===p?m.ab:0)).map(m=>pa(m)===p?m.aa:m.ab);
+function strength(p){const v=avgsOf(p);if(!v.length)return prior(p);const o=v.reduce((a,b)=>a+b)/v.length,w=Math.min(.6,.3*v.length);return (1-w)*prior(p)+w*o}
+function chance(m,a,b){const k=3.6*Math.sqrt(5/BO[m.r]);const p=1/(1+Math.exp(-(strength(a)-strength(b))/k));return Math.min(.95,Math.max(.05,p))}
+function hist(p){const l=ALL.filter(m=>played(m)&&(pa(m)===p||pb(m)===p));
+ if(!l.length)return '<p class="note">Noch kein Spiel bei dieser WM.</p>';
+ return '<div class="hist">'+l.map(m=>{const me=pa(m)===p,o=me?pb(m):pa(m),x=me?m.x:m.y,y=me?m.y:m.x,av=me?m.aa:m.ab;return `<div><span>${RS[m.r]} · ${x>y?'Sieg':'Niederlage'} gegen ${esc(o.n)}</span><b>${x}:${y}${av?' · Ø '+num(av):''}</b></div>`}).join('')+'</div>'}
+const wiki=n=>'https://en.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(n+' darts');
+function openM(id){
+ const m=BYID[id];if(!m)return;
+ const a=pa(m),b=pb(m),d=played(m),dl=$('dlg');
+ const when=m.ses?fmtDay(m.ses.at)+(d?'':', ca. '+hm(est(m))+' Uhr'):'';
+ let h=`<div class="dtop"><div><h2 id="dh">${RN[m.r]}</h2><p>${esc(when)} · Best of ${BO[m.r]} Sätze${m.no?' · Spiel '+m.no:''}</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div class="big">${sb(m)}</div>`;
+ if(d){
+  if(m.sets&&m.sets.length){let sa=0,sb2=0;h+=`<div><h3>Satzverlauf (Legs je Satz)</h3><div class="sets">${m.sets.map(([x,y],i)=>{x>y?sa++:sb2++;const tot=(x+y)||1;return `<div class="set"><span>Satz ${i+1}</span><b class="${x>y?'w':''}">${x}</b><span class="duo"><i class="l" style="width:${x/tot*100}%"></i><i class="r" style="width:${y/tot*100}%"></i></span><b class="${y>x?'w':''}">${y}</b></div>`}).join('')}</div><p class="note">${m.sets.some(([x,y])=>Math.max(x,y)>3)?'Satz mit mehr als 3 Legs: im Entscheidungssatz ging es in den Tie-Break. ':''}Legs gesamt: ${m.sets.reduce((s,[x])=>s+x,0)} : ${m.sets.reduce((s,[,y])=>s+y,0)}</p></div>`}
+  if(m.aa||m.ab){const mx=Math.max(m.aa||0,m.ab||0,1);h+=`<div><h3>3-Dart-Average</h3><div class="cmp"><span class="v" style="text-align:end">${m.aa?num(m.aa):'–'}</span><span class="k">Average</span><span class="v">${m.ab?num(m.ab):'–'}</span><span class="duo" style="direction:rtl"><i class="l" style="width:${(m.aa||0)/mx*100}%"></i></span><span></span><span class="duo"><i class="r" style="width:${(m.ab||0)/mx*100}%"></i></span></div></div>`}
+  if(m.txt)h+=`<div><h3>Highlights aus dem Spielbericht</h3><p class="rep" lang="en">${esc(m.txt)}</p><p class="note">Auszug aus dem englischen Wikipedia-Turnierbericht.</p></div>`;
+  const q=encodeURIComponent(`${a.n} ${b.n} highlights World Darts Championship 2027`);
+  h+=`<div class="links"><a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Highlight-Video auf YouTube</a><a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship" target="_blank" rel="noopener">Wikipedia</a></div>`;
+ }else if(a&&b){
+  const p=chance(m,a,b),pc=Math.round(p*100);
+  h+=`<div><h3>Prognose: wer gewinnt?</h3><div class="prob"><span class="l" style="width:${pc}%">${pc} %</span><span class="r" style="width:${100-pc}%">${100-pc} %</span></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px;font-weight:600"><span>${esc(a.n)}</span><span style="text-align:end">${esc(b.n)}</span></div><p class="note">Grobe Schätzung der App aus Setzliste und den Averages bei dieser WM, keine Buchmacher-Quote.</p></div>`;
+  const ia=avgsOf(a),ib=avgsOf(b),mean=v=>v.length?num(v.reduce((x,y)=>x+y)/v.length):'–';
+  h+=`<div><h3>Vergleich</h3><div class="cmp"><span class="v" style="text-align:end">${a.s||'–'}</span><span class="k">Setzplatz</span><span class="v">${b.s||'–'}</span><span class="v" style="text-align:end">${mean(ia)}</span><span class="k">Ø bei dieser WM</span><span class="v">${mean(ib)}</span><span class="v" style="text-align:end">${ALL.filter(x=>win(x)===a).length}</span><span class="k">Siege bei dieser WM</span><span class="v">${ALL.filter(x=>win(x)===b).length}</span></div></div>`;
+  h+=`<div class="two"><div><h3>${esc(a.n)}</h3>${hist(a)}</div><div><h3>${esc(b.n)}</h3>${hist(b)}</div></div>`;
+  h+=`<div class="links"><a href="${wiki(a.n)}" target="_blank" rel="noopener">Profil ${esc(last(a.n))}</a><a href="${wiki(b.n)}" target="_blank" rel="noopener">Profil ${esc(last(b.n))}</a></div><p class="note">Live im TV bei Sport1 und im Stream bei DAZN.</p>`;
+ }else{
+  h+=`<p>Die Paarung steht noch nicht fest. Hier spielen die Sieger aus ${[m.fa,m.fb].map(f=>esc(cand(f)||'')).join(' und ')}.</p>`;
+ }
+ $('dc').innerHTML=h+'</div>';
+ if(!dl.open){try{dl.showModal()}catch(e){dl.setAttribute('open','')}}
+ dl.scrollTop=0;
+}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
 // Navigation
 const VIEWS=['spieltage','turnierbaum','statistik','spieler'];
 const RENDER={spieltage:vDays,turnierbaum:vBaum,statistik:vStat,spieler:vSpieler};
@@ -435,8 +508,11 @@ const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'spielt
 function show(){const v=cur();VIEWS.forEach(k=>{$('v-'+k).hidden=k!==v});
  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));RENDER[v]()}
 const redraw=()=>{vTop();RENDER[cur()]()};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-m]')){e.preventDefault();openM(e.target.dataset.m)}});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-f],[data-f1],[data-f2],[data-q],[data-day]');if(!t)return;
+ const t=e.target.closest('[data-f],[data-f1],[data-f2],[data-q],[data-day],[data-m],[data-x]');if(!t)return;
+ if(t.dataset.x!=null){$('dlg').close();return}
+ if(t.dataset.m&&t.dataset.f==null&&!e.target.closest('[data-f]')){openM(t.dataset.m);return}
  if(t.dataset.f!=null){const n=t.dataset.f;fav.has(n)?fav.delete(n):fav.add(n);saveFav();RENDER[cur()]()}
  else if(t.dataset.f1){f1=t.dataset.f1;vDays()}
  else if(t.dataset.f2){f2=t.dataset.f2;vSpieler()}
@@ -459,7 +535,8 @@ function applyData(j){
  let n=0;
  for(const[id,d]of Object.entries(ms)){const m=BYID[id];if(!m||!d)continue;
   if(m.r===0){if(d.fa&&P[d.a]&&/^[A-Z]{3}$/.test(d.fa))P[d.a].c=d.fa;if(d.fb&&P[d.b]&&/^[A-Z]{3}$/.test(d.fb))P[d.b].c=d.fb}
-  if(okScore(m,d.x,d.y)){if(m.x!==d.x||m.y!==d.y)n++;m.x=d.x;m.y=d.y;m.aa=okAvg(d.aa)??m.aa;m.ab=okAvg(d.ab)??m.ab}}
+  if(okScore(m,d.x,d.y)){if(m.x!==d.x||m.y!==d.y)n++;m.x=d.x;m.y=d.y;m.aa=okAvg(d.aa)??m.aa;m.ab=okAvg(d.ab)??m.ab;if(Array.isArray(d.sets))m.sets=d.sets.filter(z=>Array.isArray(z)&&z.length===2).map(z=>[+z[0]|0,+z[1]|0]).slice(0,13);if(typeof d.txt==='string')m.txt=d.txt.slice(0,1200)}
+  if(Number.isInteger(d.no)&&!m.r)m.no=d.no}
  const hc=j.hc;if(hc&&Number.isInteger(hc.v)&&hc.v<=170&&Array.isArray(hc.by))HC={v:hc.v,by:hc.by.map(String).slice(0,4)};
  return n;
 }

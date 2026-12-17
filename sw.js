@@ -1,5 +1,5 @@
 // Offline-Speicher: App-Dateien aus dem Cache, Ergebnisse immer frisch aus dem Netz
-const CACHE = 'dwm27-v1';
+const CACHE = 'dwm27-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'data/results.json'];
 
 self.addEventListener('install', e => {
