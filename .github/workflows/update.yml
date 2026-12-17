@@ -22,11 +22,11 @@ jobs:
     timeout-minutes: 8
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -45,13 +45,22 @@ jobs:
           git commit -m "Ergebnisse aktualisiert"
           git push
 
+      # Immer veröffentlichen: so wird ein zuvor fehlgeschlagenes Veröffentlichen beim nächsten Lauf nachgeholt.
       - name: Website vorbereiten
-        if: steps.read.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
 
       - name: Website veröffentlichen
         id: deploy
-        if: steps.read.outputs.changed == 'true' || github.event_name != 'schedule'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Kurz warten und nochmal versuchen
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - name: Website veröffentlichen (2. Versuch)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
