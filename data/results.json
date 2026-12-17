@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T20:50:35.397Z",
+ "updated": "2026-12-17T21:30:54.325Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -553,7 +553,11 @@
   },
   "0-22": {
    "a": "Jermaine Wattimena",
-   "b": "Jesús Sálate"
+   "b": "Jesús Sálate",
+   "x": 3,
+   "y": 0,
+   "aa": 91.94,
+   "ab": 88.25
   },
   "0-23": {
    "a": "Ricky Evans",
@@ -569,6 +573,9 @@
   "1-10": {
    "a": "Adam Gawlas",
    "b": "Charlie Manby"
+  },
+  "1-11": {
+   "a": "Jermaine Wattimena"
   },
   "0-24": {
    "a": "Jonny Clayton",
