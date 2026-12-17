@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:59:34.891Z",
+ "updated": "2026-12-17T08:50:09.586Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -8,7 +8,23 @@
    "x": 3,
    "y": 0,
    "aa": 102.1,
-   "ab": 91.75
+   "ab": 91.75,
+   "no": 3,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "txt": "The top seed and defending champion Luke Littler began his campaign with a 3–0 win over Christian Kist, the same man he made his tournament debut against at the 2024 edition; Littler recorded a three-dart average of 102.10 and hit 64% of his attempts at double."
   },
   "0-1": {
    "a": "Maik Kuivenhoven",
@@ -16,7 +32,30 @@
    "x": 2,
    "y": 3,
    "aa": 83.49,
-   "ab": 87.51
+   "ab": 87.51,
+   "no": 9,
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
   },
   "0-2": {
    "a": "Joe Cullen",
@@ -24,7 +63,27 @@
    "x": 3,
    "y": 1,
    "aa": 96.96,
-   "ab": 91.54
+   "ab": 91.54,
+   "no": 1,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Joe Cullen won the opening match of the tournament by defeating Tommy Morris 3–1, denying Morris the chance of earning a PDC Tour Card with a victory."
   },
   "0-3": {
    "a": "Scott Williams",
@@ -32,7 +91,23 @@
    "x": 3,
    "y": 0,
    "aa": 93.59,
-   "ab": 85.27
+   "ab": 85.27,
+   "no": 5,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Scott Williams hit the tournament's first 170 checkout during his 3–0 victory over Jeffrey de Zwaan."
   },
   "0-4": {
    "a": "Chris Dobey",
@@ -40,7 +115,31 @@
    "x": 2,
    "y": 3,
    "aa": 96.58,
-   "ab": 91.98
+   "ab": 91.98,
+   "no": 16,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "txt": "Cor Dekker became the first Norwegian player to win a PDC World Championship match as he produced an upset victory over 16th seed Chris Dobey. After Dobey hit a 170 checkout, Dekker sent the deciding set to a tie-break and achieved the two clear legs needed to prevail 3–2."
   },
   "0-5": {
    "a": "Ian White",
@@ -48,7 +147,22 @@
    "x": 3,
    "y": 0,
    "aa": 96.39,
-   "ab": 85.97
+   "ab": 85.97,
+   "no": 13,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-6": {
    "a": "Kevin Doets",
@@ -57,7 +171,22 @@
    "y": 0,
    "aa": 84.45,
    "ab": 74.1,
-   "fb": "POL"
+   "fb": "POL",
+   "no": 35,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-7": {
    "a": "Connor Scutt",
@@ -65,7 +194,27 @@
    "x": 3,
    "y": 1,
    "aa": 100.1,
-   "ab": 80.76
+   "ab": 80.76,
+   "no": 14,
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "txt": "Connor Scutt rebounded from going 1–0 down against Carl Wilson, averaging 100.10 and converting a 167 checkout to complete a 3–1 win."
   },
   "1-0": {
    "a": "Luke Littler",
@@ -89,7 +238,23 @@
    "x": 0,
    "y": 3,
    "aa": 83.34,
-   "ab": 94.81
+   "ab": 94.81,
+   "no": 11,
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "txt": "thumb|[[Beau Greaves (pictured) became the second woman to win a PDC World Championship match, defeating James Wade 3–0 in her opening match.]]\nThe first round (best of five sets) is taking place from 11 to 19 December. Beau Greaves became the second woman to win a PDC World Championship match, after Fallon Sherrock, with a 3–0 win over eighth seed James Wade."
   },
   "0-9": {
    "a": "Gabriel Clemens",
@@ -97,7 +262,31 @@
    "x": 3,
    "y": 2,
    "aa": 89.86,
-   "ab": 92.18
+   "ab": 92.18,
+   "no": 12,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "txt": "Gabriel Clemens was victorious in the first match of the tournament to go to a tie-break, coming back from 2–1 down to defeat Mal Cuming 3–2."
   },
   "0-10": {
    "a": "Cameron Menzies",
@@ -105,7 +294,23 @@
    "x": 0,
    "y": 3,
    "aa": 88.57,
-   "ab": 89.84
+   "ab": 89.84,
+   "no": 6,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "txt": "Cameron Menzies was the first seeded player to be eliminated, with the world number 26 losing 3–0 to English debutant Jack Drayton."
   },
   "0-11": {
    "a": "Jeffrey de Graaf",
@@ -113,7 +318,23 @@
    "x": 3,
    "y": 0,
    "aa": 94.98,
-   "ab": 86.31
+   "ab": 86.31,
+   "no": 4,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "txt": "Max Hopp hit a 155 checkout as he overturned a 2–1 deficit to beat Greg Ritchie 3–2, while Jeffrey de Graaf won the opening day's final match by defeating David Fidler 3–0."
   },
   "0-12": {
    "a": "Nathan Aspinall",
@@ -125,7 +346,22 @@
    "x": 3,
    "y": 0,
    "aa": 93.24,
-   "ab": 92.91
+   "ab": 92.91,
+   "no": 7,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-14": {
    "a": "Rob Cross",
@@ -133,7 +369,23 @@
    "x": 3,
    "y": 0,
    "aa": 97.11,
-   "ab": 89.81
+   "ab": 89.81,
+   "no": 22,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "txt": "Rob Cross, the 2018 world champion, converted a 122 finish to complete a 3–0 victory against 58-year-old debutant Derek Coulson."
   },
   "0-15": {
    "a": "Ricardo Pietreczko",
@@ -159,7 +411,23 @@
    "x": 3,
    "y": 0,
    "aa": 96.76,
-   "ab": 91.84
+   "ab": 91.84,
+   "no": 39,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Second seed Luke Humphries, winner of the 2024 World Championship, won his opening match 3–0 against Owen Bates."
   },
   "0-17": {
    "a": "Bradley Brooks",
@@ -179,7 +447,27 @@
    "x": 1,
    "y": 3,
    "aa": 86.97,
-   "ab": 89.9
+   "ab": 89.9,
+   "no": 36,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "txt": "Josh Rock, the 13th seed, was beaten 3–1 by Adam Gawlas in another upset, with Gawlas calling the win his \"present before Christmas\"."
   },
   "0-21": {
    "a": "James Hurrell",
@@ -187,7 +475,31 @@
    "x": 2,
    "y": 3,
    "aa": 90.5,
-   "ab": 90.69
+   "ab": 90.69,
+   "no": 30,
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "txt": "James Hurrell and Charlie Manby also went to a sudden-death leg, where Manby pinned double 4 to advance to the second round."
   },
   "0-22": {
    "a": "Jermaine Wattimena",
@@ -210,7 +522,31 @@
    "x": 2,
    "y": 3,
    "aa": 93.62,
-   "ab": 87.45
+   "ab": 87.45,
+   "no": 31,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "txt": "Fifth seed Jonny Clayton trailed Challenge Tour winner Joe Hunt 2–0, but the Welshman won the next two sets to take the match to a decider, hitting a 170 checkout along the way; however, Hunt took the last set for the upset 3–2 win in his tournament debut."
   },
   "0-25": {
    "a": "Cristo Reyes",
@@ -218,7 +554,27 @@
    "x": 1,
    "y": 3,
    "aa": 86.46,
-   "ab": 88.31
+   "ab": 88.31,
+   "no": 29,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "txt": "English debutant Archie Self, aged 17 years and 28 days, defeated Cristo Reyes 3–1 to become the third-youngest winner in the tournament's history, after Hopp and Littler."
   },
   "0-26": {
    "a": "Andrew Gilding",
@@ -226,7 +582,22 @@
    "x": 3,
    "y": 0,
    "aa": 96.58,
-   "ab": 84.91
+   "ab": 84.91,
+   "no": 15,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-27": {
    "a": "Kim Huybrechts",
@@ -234,7 +605,23 @@
    "x": 0,
    "y": 3,
    "aa": 86.93,
-   "ab": 92.46
+   "ab": 92.46,
+   "no": 21,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "txt": "Japan's Haruki Muramatsu achieved a surprise 3–0 win over Kim Huybrechts to claim his first World Championship victory since the 2013 edition."
   },
   "0-28": {
    "a": "Martin Schindler",
@@ -246,7 +633,22 @@
    "x": 3,
    "y": 0,
    "aa": 80.93,
-   "ab": 76.27
+   "ab": 76.27,
+   "no": 37,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-30": {
    "a": "Krzysztof Ratajski",
@@ -258,7 +660,27 @@
    "x": 1,
    "y": 3,
    "aa": 89.7,
-   "ab": 93.1
+   "ab": 93.1,
+   "no": 33,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "txt": "Christian Perez of the Philippines defeated Sebastian Białecki 3–1 in an upset victory to advance to the second round for the first time, having made his debut at the 2010 edition."
   },
   "1-12": {
    "a": "Joe Hunt",
@@ -280,7 +702,23 @@
    "x": 3,
    "y": 0,
    "aa": 100.95,
-   "ab": 78.02
+   "ab": 78.02,
+   "no": 19,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Gian van Veen, the 2026 runner-up, averaged 100.95 and claimed all nine legs in a whitewash win against Fred Krueger."
   },
   "0-33": {
    "a": "Peter Wright",
@@ -292,7 +730,22 @@
    "x": 3,
    "y": 0,
    "aa": 88.41,
-   "ab": 82.9
+   "ab": 82.9,
+   "no": 26,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-35": {
    "a": "Mensur Suljovic",
@@ -308,7 +761,26 @@
    "x": 3,
    "y": 1,
    "aa": 93.6,
-   "ab": 86.8
+   "ab": 86.8,
+   "no": 25,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-38": {
    "a": "Gary Anderson",
@@ -316,7 +788,23 @@
    "x": 3,
    "y": 0,
    "aa": 93.94,
-   "ab": 77.89
+   "ab": 77.89,
+   "no": 20,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Two-time world champion Gary Anderson also triumphed without dropping a leg, whitewashing Jurjen van der Velde to progress to the second round."
   },
   "0-39": {
    "a": "Michael Smith",
@@ -324,7 +812,23 @@
    "x": 3,
    "y": 0,
    "aa": 105.98,
-   "ab": 89.3
+   "ab": 89.3,
+   "no": 24,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Michael Smith, the 2023 world champion, hit a 167 checkout before sealing a 3–0 victory over Brody Klinge with a three-dart average of 105.98."
   },
   "1-16": {
    "a": "Gian van Veen"
@@ -345,7 +849,27 @@
    "x": 3,
    "y": 1,
    "aa": 99.47,
-   "ab": 90.57
+   "ab": 90.57,
+   "no": 23,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "txt": "Reigning European Championship and World Series of Darts Finals champion Ross Smith faced Rusty-Jake Rodriguez in a rematch of their meeting at the 2026 Grand Slam of Darts, where Rodriguez was victorious; Smith avenged his loss by winning 3–1 for his first World Championship victory in three years."
   },
   "0-41": {
    "a": "Rob Owen",
@@ -353,7 +877,23 @@
    "x": 3,
    "y": 0,
    "aa": 104.01,
-   "ab": 92.53
+   "ab": 92.53,
+   "no": 34,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "txt": "Rob Owen averaged 104.01 on his way to beating David Cameron 3–0."
   },
   "0-42": {
    "a": "Niels Zonneveld",
@@ -361,7 +901,22 @@
    "x": 3,
    "y": 0,
    "aa": 97.73,
-   "ab": 86.42
+   "ab": 86.42,
+   "no": 10,
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-43": {
    "a": "Madars Razma",
@@ -369,7 +924,26 @@
    "x": 1,
    "y": 3,
    "aa": 85.23,
-   "ab": 87.22
+   "ab": 87.22,
+   "no": 17,
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
   },
   "0-44": {
    "a": "Stephen Bunting",
@@ -381,7 +955,22 @@
    "x": 3,
    "y": 0,
    "aa": 82.42,
-   "ab": 75.31
+   "ab": 75.31,
+   "no": 18,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-46": {
    "a": "Dirk van Duijvenbode",
@@ -393,7 +982,27 @@
    "x": 3,
    "y": 1,
    "aa": 84.73,
-   "ab": 72.82
+   "ab": 72.82,
+   "no": 38,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Five-time world champion Raymond van Barneveld, making his 34th World Championship appearance in total, earned his first Alexandra Palace win in three years by defeating Gemma Hayter 3–1."
   },
   "1-20": {
    "a": "Ross Smith",
@@ -419,7 +1028,22 @@
    "x": 3,
    "y": 0,
    "aa": 96.69,
-   "ab": 89.03
+   "ab": 89.03,
+   "no": 27,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-50": {
    "a": "Niko Springer",
@@ -427,7 +1051,31 @@
    "x": 3,
    "y": 2,
    "aa": 91.25,
-   "ab": 84.55
+   "ab": 84.55,
+   "no": 40,
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "txt": "Meanwhile, Niko Springer achieved his first Alexandra Palace win by beating Tom Bissell 3–2 in a tie-break, having trailed 1–0 and 2–1."
   },
   "0-51": {
    "a": "Brendan Dolan",
@@ -440,7 +1088,31 @@
    "x": 3,
    "y": 2,
    "aa": 95.96,
-   "ab": 100.3
+   "ab": 100.3,
+   "no": 28,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "txt": "Ryan Searle, a semi-finalist the previous year, won the first eight legs of his match against Tom Sykes to go one away from a whitewash victory. Sykes found his way into the contest after Searle missed match darts, compiling his own run of eight legs to come close to victory himself. At 5–5 in legs in the deciding set, the winner was decided in a sudden-death leg, where Searle converted an 81 checkout on the bullseye to prevail 3–2, having survived six match darts in total from Sykes. Searle and Sykes hit a combined 21 maximums, the most in an opening-round World Championship match."
   },
   "0-53": {
    "a": "Mickey Mansell",
@@ -486,7 +1158,30 @@
    "x": 3,
    "y": 2,
    "aa": 95.55,
-   "ab": 93.05
+   "ab": 93.05,
+   "no": 8,
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-61": {
    "a": "Max Hopp",
@@ -494,7 +1189,31 @@
    "x": 3,
    "y": 2,
    "aa": 97.73,
-   "ab": 93.94
+   "ab": 93.94,
+   "no": 2,
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "Max Hopp hit a 155 checkout as he overturned a 2–1 deficit to beat Greg Ritchie 3–2, while Jeffrey de Graaf won the opening day's final match by defeating David Fidler 3–0."
   },
   "0-62": {
    "a": "Damon Heta",
@@ -502,7 +1221,31 @@
    "x": 3,
    "y": 2,
    "aa": 92.09,
-   "ab": 86.92
+   "ab": 86.92,
+   "no": 32,
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "txt": "Damon Heta almost squandered a two-set lead against Anton Östlund, but the Australian hit double 8 to halt the comeback and win 3–2 in a tie-break."
   },
   "0-63": {
    "a": "Dave Chisnall",
