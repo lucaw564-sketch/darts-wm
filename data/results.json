@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:48:37.060Z",
+ "updated": "2026-12-18T17:28:57.093Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -281,7 +281,11 @@
   },
   "0-28": {
    "a": "Martin Schindler",
-   "b": "Mario Vandenbogaerde"
+   "b": "Mario Vandenbogaerde",
+   "x": 3,
+   "y": 1,
+   "aa": 95.98,
+   "ab": 86.41
   },
   "0-29": {
    "a": "Karel Sedláček",
@@ -313,6 +317,7 @@
    "b": "Haruki Muramatsu"
   },
   "1-14": {
+   "a": "Martin Schindler",
    "b": "Karel Sedláček"
   },
   "1-15": {
