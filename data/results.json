@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:29:09.567Z",
+ "updated": "2026-12-18T16:05:51.491Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -553,7 +553,11 @@
   },
   "0-58": {
    "a": "Ryan Joyce",
-   "b": "Leon Weber"
+   "b": "Leon Weber",
+   "x": 3,
+   "y": 2,
+   "aa": 89.49,
+   "ab": 81.87
   },
   "0-59": {
    "a": "Mike De Decker",
@@ -588,6 +592,9 @@
   "0-63": {
    "a": "Dave Chisnall",
    "b": "Lisa Ashton"
+  },
+  "1-29": {
+   "a": "Ryan Joyce"
   },
   "1-30": {
    "a": "Wessel Nijman",
