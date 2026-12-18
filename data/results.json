@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:05:51.491Z",
+ "updated": "2026-12-18T16:48:37.060Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -329,7 +329,11 @@
   },
   "0-33": {
    "a": "Peter Wright",
-   "b": "Henry Coates"
+   "b": "Henry Coates",
+   "x": 1,
+   "y": 3,
+   "aa": 89,
+   "ab": 99.17
   },
   "0-34": {
    "a": "Daryl Gurney",
@@ -378,7 +382,8 @@
    "txt": "Michael Smith, the 2023 world champion, hit a 167 checkout before sealing a 3–0 victory over Brody Klinge with a three-dart average of 105.98."
   },
   "1-16": {
-   "a": "Gian van Veen"
+   "a": "Gian van Veen",
+   "b": "Henry Coates"
   },
   "1-17": {
    "a": "Daryl Gurney",
