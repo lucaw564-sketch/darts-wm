@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:04:01.562Z",
+ "updated": "2026-12-18T21:46:00.232Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -532,6 +532,10 @@
   "0-53": {
    "a": "Mickey Mansell",
    "b": "Cam Crabtree",
+   "x": 0,
+   "y": 3,
+   "aa": 84.27,
+   "ab": 86.8,
    "fa": "IRL"
   },
   "0-54": {
