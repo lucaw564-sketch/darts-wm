@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:37:52.665Z",
+ "updated": "2026-12-18T14:29:09.567Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -504,7 +504,11 @@
   "0-51": {
    "a": "Brendan Dolan",
    "b": "Ryuta Arihara",
-   "fa": "NIR"
+   "x": 2,
+   "y": 3,
+   "aa": 91.28,
+   "ab": 90.99,
+   "fa": "IRL"
   },
   "0-52": {
    "a": "Ryan Searle",
@@ -533,7 +537,8 @@
    "b": "Alan Soutar"
   },
   "1-25": {
-   "a": "Niko Springer"
+   "a": "Niko Springer",
+   "b": "Ryuta Arihara"
   },
   "1-26": {
    "a": "Ryan Searle"
@@ -594,6 +599,11 @@
  },
  "hc": {
   "v": 170,
-  "by": []
+  "by": [
+   "Scott Williams",
+   "Chris Dobey",
+   "Jonny Clayton",
+   "Ricky Evans"
+  ]
  }
 }
