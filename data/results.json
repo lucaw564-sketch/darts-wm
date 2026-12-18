@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:46:00.232Z",
+ "updated": "2026-12-18T22:27:00.366Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -560,7 +560,11 @@
   },
   "0-56": {
    "a": "Michael van Gerwen",
-   "b": "Jose Marques"
+   "b": "Jose Marques",
+   "x": 3,
+   "y": 0,
+   "aa": 96.19,
+   "ab": 93.96
   },
   "0-57": {
    "a": "Keane Barry",
@@ -613,6 +617,7 @@
    "b": "Lisa Ashton"
   },
   "1-28": {
+   "a": "Michael van Gerwen",
    "b": "Keane Barry"
   },
   "1-29": {
