@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:18:43.798Z",
+ "updated": "2026-12-18T21:04:01.562Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -551,7 +551,8 @@
    "b": "Ryuta Arihara"
   },
   "1-26": {
-   "a": "Ryan Searle"
+   "a": "Ryan Searle",
+   "b": "Cam Crabtree"
   },
   "0-56": {
    "a": "Michael van Gerwen",
@@ -559,7 +560,11 @@
   },
   "0-57": {
    "a": "Keane Barry",
-   "b": "Fallon Sherrock"
+   "b": "Fallon Sherrock",
+   "x": 3,
+   "y": 1,
+   "aa": 94.46,
+   "ab": 85.28
   },
   "0-58": {
    "a": "Ryan Joyce",
@@ -602,6 +607,9 @@
   "0-63": {
    "a": "Dave Chisnall",
    "b": "Lisa Ashton"
+  },
+  "1-28": {
+   "b": "Keane Barry"
   },
   "1-29": {
    "a": "Ryan Joyce"
