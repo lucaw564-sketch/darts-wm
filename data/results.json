@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:27:00.366Z",
+ "updated": "2026-12-18T23:01:49.304Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -183,7 +183,11 @@
   },
   "0-18": {
    "a": "William O’Connor",
-   "b": "Lihao Wen"
+   "b": "Lihao Wen",
+   "x": 3,
+   "y": 0,
+   "aa": 95.53,
+   "ab": 85.17
   },
   "0-19": {
    "a": "Ritchie Edhouse",
@@ -234,6 +238,7 @@
    "b": "Bradley Brooks"
   },
   "1-9": {
+   "a": "William O’Connor",
    "b": "Ritchie Edhouse"
   },
   "1-10": {
