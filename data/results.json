@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:25:33.785Z",
+ "updated": "2026-12-19T15:31:03.439Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -303,7 +303,11 @@
   },
   "0-30": {
    "a": "Krzysztof Ratajski",
-   "b": "Jim Long"
+   "b": "Jim Long",
+   "x": 3,
+   "y": 0,
+   "aa": 97.48,
+   "ab": 88.33
   },
   "0-31": {
    "a": "Sebastian Białecki",
@@ -327,6 +331,7 @@
    "b": "Karel Sedláček"
   },
   "1-15": {
+   "a": "Krzysztof Ratajski",
    "b": "Christian Perez"
   },
   "0-32": {
