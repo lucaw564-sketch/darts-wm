@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:01:49.304Z",
+ "updated": "2026-12-19T00:13:46.317Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -638,6 +638,11 @@
  },
  "hc": {
   "v": 170,
-  "by": []
+  "by": [
+   "Scott Williams",
+   "Chris Dobey",
+   "Jonny Clayton",
+   "Ricky Evans"
+  ]
  }
 }
