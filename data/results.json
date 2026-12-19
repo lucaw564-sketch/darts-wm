@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:54:01.986Z",
+ "updated": "2026-12-19T20:27:23.203Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -613,7 +613,11 @@
   },
   "0-59": {
    "a": "Mike De Decker",
-   "b": "Nitin Kumar"
+   "b": "Nitin Kumar",
+   "x": 2,
+   "y": 3,
+   "aa": 84.54,
+   "ab": 85.88
   },
   "0-60": {
    "a": "Wessel Nijman",
@@ -654,7 +658,8 @@
    "b": "Keane Barry"
   },
   "1-29": {
-   "a": "Ryan Joyce"
+   "a": "Ryan Joyce",
+   "b": "Nitin Kumar"
   },
   "1-30": {
    "a": "Wessel Nijman",
