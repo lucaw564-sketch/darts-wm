@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:29:45.988Z",
+ "updated": "2026-12-19T22:30:52.242Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -126,7 +126,11 @@
   },
   "0-12": {
    "a": "Nathan Aspinall",
-   "b": "Jimmy van Schie"
+   "b": "Jimmy van Schie",
+   "x": 3,
+   "y": 1,
+   "aa": 104.56,
+   "ab": 94.95
   },
   "0-13": {
    "a": "Callan Rydz",
@@ -162,6 +166,7 @@
    "b": "Jeffrey de Graaf"
   },
   "1-6": {
+   "a": "Nathan Aspinall",
    "b": "Callan Rydz"
   },
   "1-7": {
