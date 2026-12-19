@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:13:46.317Z",
+ "updated": "2026-12-19T02:55:09.020Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -256,7 +256,7 @@
    "y": 3,
    "aa": 93.62,
    "ab": 87.45,
-   "txt": "I guarantee you'll be in for a really good game.\"\n\nthumb|Five-time world champion [[Raymond van Barneveld (pictured at the event) made his 34th World Championship appearance across the PDC and BDO tournaments, the most of any player in history.]]\nFifth seed Jonny Clayton trailed Challenge Tour winner Joe Hunt 2–0, but the Welshman won the next two sets to take the match to a decider, hitting a 170 checkout along the way; however, Hunt took the last set for the upset 3–2 win in his tournament debut."
+   "txt": "I guarantee you'll be in for a really good game.\"\n\nthumb|Five-time world champion [[Raymond van Barneveld (pictured at the event) made his 34th World Championship appearance across the PDC and BDO tournaments, the most of any player in history.]]\nFifth seed Jonny Clayton trailed Joe Hunt 2–0, but the Welshman won the next two sets to take the match to a decider, hitting a 170 checkout along the way; however, Hunt took the last set for the upset 3–2 win in his tournament debut."
   },
   "0-25": {
    "a": "Cristo Reyes",
@@ -282,7 +282,7 @@
    "y": 3,
    "aa": 86.93,
    "ab": 92.46,
-   "txt": "Japan's Haruki Muramatsu achieved a surprise 3–0 win over Kim Huybrechts to claim his first World Championship victory since the 2013 edition."
+   "txt": "Haruki Muramatsu achieved a surprise 3–0 win over Kim Huybrechts to claim his first World Championship victory since the 2013 edition."
   },
   "0-28": {
    "a": "Martin Schindler",
@@ -290,7 +290,8 @@
    "x": 3,
    "y": 1,
    "aa": 95.98,
-   "ab": 86.41
+   "ab": 86.41,
+   "txt": "Martin Schindler, the recent Players Championship Finals winner, started his campaign with a 3–1 victory over Mario Vandenbogaerde, while PDC World Youth Championship winner Cam Crabtree beat Mickey Mansell 3–0."
   },
   "0-29": {
    "a": "Karel Sedláček",
@@ -311,7 +312,7 @@
    "y": 3,
    "aa": 89.7,
    "ab": 93.1,
-   "txt": "Christian Perez of the Philippines defeated Sebastian Białecki 3–1 in an upset victory to advance to the second round for the first time, having made his debut at the 2010 edition."
+   "txt": "Christian Perez defeated Sebastian Białecki 3–1 in an upset victory to advance to the second round for the first time, having made his debut at the 2010 edition."
   },
   "1-12": {
    "a": "Joe Hunt",
@@ -343,7 +344,8 @@
    "x": 1,
    "y": 3,
    "aa": 89,
-   "ab": 99.17
+   "ab": 99.17,
+   "txt": "Henry Coates earned a 3–1 win in his tournament debut, eliminating two-time world champion Peter Wright."
   },
   "0-34": {
    "a": "Daryl Gurney",
@@ -413,7 +415,7 @@
    "y": 1,
    "aa": 99.47,
    "ab": 90.57,
-   "txt": "Reigning European Championship and World Series of Darts Finals champion Ross Smith faced Rusty-Jake Rodriguez in a rematch of their meeting at the 2026 Grand Slam of Darts, where Rodriguez was victorious; Smith avenged his loss by winning 3–1 for his first World Championship victory in three years."
+   "txt": "Sixth seed Ross Smith, the reigning European Championship and World Series of Darts Finals champion, faced Rusty-Jake Rodriguez in a rematch of their meeting at the 2026 Grand Slam of Darts, where Rodriguez was victorious; Smith avenged his loss by winning 3–1 for his first World Championship victory in three years."
   },
   "0-41": {
    "a": "Rob Owen",
@@ -497,7 +499,7 @@
    "y": 3,
    "aa": 90.11,
    "ab": 92.52,
-   "txt": "Gerwyn Price, who won the tournament in 2021, hit a 167 checkout to take the opening set against Australia's Raymond Smith. In his post-match interview, Smith alluded to Price not looking \"100 per cent\" during preparations, while also stating that he did not travel a long way for nothing."
+   "txt": "Gerwyn Price, who won the tournament in 2021, hit a 167 checkout to take the opening set against Raymond Smith. In his post-match interview, Smith alluded to Price not looking \"100 per cent\" during preparations, while also stating that he did not travel a long way for nothing."
   },
   "0-49": {
    "a": "Alan Soutar",
@@ -523,7 +525,8 @@
    "y": 3,
    "aa": 91.28,
    "ab": 90.99,
-   "fa": "IRL"
+   "fa": "IRL",
+   "txt": "Japanese debutant Ryuta Arihara's 90-minute contest with Brendan Dolan ended with Arihara prevailing in a sudden-death leg, having missed four match darts to win earlier."
   },
   "0-52": {
    "a": "Ryan Searle",
@@ -541,7 +544,8 @@
    "y": 3,
    "aa": 84.27,
    "ab": 86.8,
-   "fa": "IRL"
+   "fa": "IRL",
+   "txt": "Martin Schindler, the recent Players Championship Finals winner, started his campaign with a 3–1 victory over Mario Vandenbogaerde, while PDC World Youth Championship winner Cam Crabtree beat Mickey Mansell 3–0."
   },
   "0-54": {
    "a": "Luke Woodhouse",
@@ -569,7 +573,8 @@
    "x": 3,
    "y": 0,
    "aa": 96.19,
-   "ab": 93.96
+   "ab": 93.96,
+   "txt": "Three-time world champion Michael van Gerwen was taken to deciding legs in the first two sets of his match with Portuguese debutant José Marquês, which he won, before taking the third set for a 3–0 victory."
   },
   "0-57": {
    "a": "Keane Barry",
@@ -577,7 +582,8 @@
    "x": 3,
    "y": 1,
    "aa": 94.46,
-   "ab": 85.28
+   "ab": 85.28,
+   "txt": "From 2–0 up, Keane Barry was almost taken to a deciding set by Fallon Sherrock after missing six match darts, but Sherrock then missed doubles of her own to allow Barry to claim the 3–1 win."
   },
   "0-58": {
    "a": "Ryan Joyce",
@@ -585,7 +591,8 @@
    "x": 3,
    "y": 2,
    "aa": 89.49,
-   "ab": 81.87
+   "ab": 81.87,
+   "txt": "Ryan Joyce overturned a 2–0 deficit to beat Leon Weber 3–2, completing the match with a 147 checkout."
   },
   "0-59": {
    "a": "Mike De Decker",
