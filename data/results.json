@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:30:52.242Z",
+ "updated": "2026-12-19T23:39:31.370Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -569,7 +569,11 @@
   },
   "0-54": {
    "a": "Luke Woodhouse",
-   "b": "Ben Robb"
+   "b": "Ben Robb",
+   "x": 3,
+   "y": 2,
+   "aa": 97.54,
+   "ab": 85.96
   },
   "0-55": {
    "a": "Richard Veenstra",
@@ -592,6 +596,7 @@
    "b": "Cam Crabtree"
   },
   "1-27": {
+   "a": "Luke Woodhouse",
    "b": "Man Lok Leung"
   },
   "0-56": {
