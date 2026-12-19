@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:27:23.203Z",
+ "updated": "2026-12-19T21:29:45.988Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -147,7 +147,11 @@
   },
   "0-15": {
    "a": "Ricardo Pietreczko",
-   "b": "Daniel Klose"
+   "b": "Daniel Klose",
+   "x": 3,
+   "y": 0,
+   "aa": 92.34,
+   "ab": 89.43
   },
   "1-4": {
    "a": "Beau Greaves",
@@ -161,7 +165,8 @@
    "b": "Callan Rydz"
   },
   "1-7": {
-   "a": "Rob Cross"
+   "a": "Rob Cross",
+   "b": "Ricardo Pietreczko"
   },
   "0-16": {
    "a": "Luke Humphries",
