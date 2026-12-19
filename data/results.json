@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:04:56.374Z",
+ "updated": "2026-12-19T13:49:22.830Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -553,7 +553,11 @@
   },
   "0-55": {
    "a": "Richard Veenstra",
-   "b": "Man Lok Leung"
+   "b": "Man Lok Leung",
+   "x": 0,
+   "y": 3,
+   "aa": 86.48,
+   "ab": 90.23
   },
   "1-24": {
    "a": "Raymond Smith",
@@ -566,6 +570,9 @@
   "1-26": {
    "a": "Ryan Searle",
    "b": "Cam Crabtree"
+  },
+  "1-27": {
+   "b": "Man Lok Leung"
   },
   "0-56": {
    "a": "Michael van Gerwen",
