@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:03:37.062Z",
+ "updated": "2026-12-20T01:54:40.144Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -130,7 +130,8 @@
    "x": 3,
    "y": 1,
    "aa": 104.56,
-   "ab": 94.95
+   "ab": 94.95,
+   "txt": "Ninth seed Nathan Aspinall lost the opening set of his match against Jimmy van Schie before claiming the next three to win 3–1, finishing the match with a three-dart average of 104.56."
   },
   "0-13": {
    "a": "Callan Rydz",
@@ -384,7 +385,8 @@
    "x": 3,
    "y": 2,
    "aa": 93.19,
-   "ab": 83.63
+   "ab": 83.63,
+   "txt": "Danny Noppert was taken to a deciding set by Brayden Hall after missing four match darts, but Noppert won the next three legs to secure a 3–2 victory."
   },
   "0-37": {
    "a": "Justin Hood",
@@ -573,7 +575,8 @@
    "x": 3,
    "y": 1,
    "aa": 97.54,
-   "ab": 85.96
+   "ab": 85.96,
+   "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1."
   },
   "0-55": {
    "a": "Richard Veenstra",
@@ -581,7 +584,8 @@
    "x": 0,
    "y": 3,
    "aa": 86.48,
-   "ab": 90.23
+   "ab": 90.23,
+   "txt": "Following a 3–0 win for Hong Kong's Man Lok Leung over Richard Veenstra, India's Nitin Kumar became Asia's sixth player to advance to the second round—the most in tournament history—by beating Mike De Decker 3–2."
   },
   "1-24": {
    "a": "Raymond Smith",
@@ -606,7 +610,7 @@
    "y": 0,
    "aa": 96.19,
    "ab": 93.96,
-   "txt": "Three-time world champion Michael van Gerwen was taken to deciding legs in the first two sets of his match with Portuguese debutant José Marquês, which he won, before taking the third set for a 3–0 victory."
+   "txt": "\"I know I am a lot better than that, but sometimes you've got to win ugly,\" said Bunting afterwards.\n\nthumb|India's [[Nitin Kumar (pictured at the event) was one of an unprecedented six Asian players to reach the second round.]]\nThree-time world champion Michael van Gerwen was taken to deciding legs in the first two sets of his match with Portuguese debutant José Marquês, which he won, before taking the third set for a 3–0 victory."
   },
   "0-57": {
    "a": "Keane Barry",
@@ -632,7 +636,8 @@
    "x": 2,
    "y": 3,
    "aa": 84.54,
-   "ab": 85.88
+   "ab": 85.88,
+   "txt": "Following a 3–0 win for Hong Kong's Man Lok Leung over Richard Veenstra, India's Nitin Kumar became Asia's sixth player to advance to the second round—the most in tournament history—by beating Mike De Decker 3–2."
   },
   "0-60": {
    "a": "Wessel Nijman",
