@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:23:41.958Z",
+ "updated": "2026-12-20T23:10:56.370Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1009,12 +1009,33 @@
   "1-11": {
    "a": "Jermaine Wattimena",
    "b": "Ricky Evans",
+   "x": 3,
+   "y": 0,
+   "aa": 89.56,
+   "ab": 88.19,
    "no": 72,
    "ses": [
     "2026-12-20",
     "e",
     4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ]
    ]
+  },
+  "2-5": {
+   "b": "Jermaine Wattimena"
   },
   "0-24": {
    "a": "Jonny Clayton",
