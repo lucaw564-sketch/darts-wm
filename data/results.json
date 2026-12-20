@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:12:29.012Z",
+ "updated": "2026-12-20T12:46:14.271Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -9,6 +9,26 @@
    "y": 0,
    "aa": 102.1,
    "ab": 91.75,
+   "no": 3,
+   "ses": [
+    "2026-12-11",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "txt": "The top seed and defending champion Luke Littler began his campaign with a 3–0 win over Christian Kist, the same man he made his tournament debut against at the 2024 edition; Littler recorded a three-dart average of 102.10 and hit 64% of his attempts at double."
   },
   "0-1": {
@@ -17,7 +37,35 @@
    "x": 2,
    "y": 3,
    "aa": 83.49,
-   "ab": 87.51
+   "ab": 87.51,
+   "no": 9,
+   "ses": [
+    "2026-12-12",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
   },
   "0-2": {
    "a": "Joe Cullen",
@@ -26,6 +74,30 @@
    "y": 1,
    "aa": 96.96,
    "ab": 91.54,
+   "no": 1,
+   "ses": [
+    "2026-12-11",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Joe Cullen won the opening match of the tournament by defeating Tommy Morris 3–1, denying Morris the chance of earning a PDC Tour Card with a victory."
   },
   "0-3": {
@@ -35,6 +107,26 @@
    "y": 0,
    "aa": 93.59,
    "ab": 85.27,
+   "no": 5,
+   "ses": [
+    "2026-12-12",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Scott Williams hit the tournament's first 170 checkout during his 3–0 victory over Jeffrey de Zwaan."
   },
   "0-4": {
@@ -44,6 +136,34 @@
    "y": 3,
    "aa": 96.58,
    "ab": 91.98,
+   "no": 16,
+   "ses": [
+    "2026-12-13",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
    "txt": "Cor Dekker became the first Norwegian player to win a PDC World Championship match as he produced an upset victory over 16th seed Chris Dobey. After Dobey hit a 170 checkout, Dekker sent the deciding set to a tie-break and achieved the two clear legs needed to prevail 3–2."
   },
   "0-5": {
@@ -52,7 +172,27 @@
    "x": 3,
    "y": 0,
    "aa": 96.39,
-   "ab": 85.97
+   "ab": 85.97,
+   "no": 13,
+   "ses": [
+    "2026-12-13",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-6": {
    "a": "Kevin Doets",
@@ -61,7 +201,27 @@
    "y": 0,
    "aa": 84.45,
    "ab": 74.1,
-   "fb": "POL"
+   "fb": "POL",
+   "no": 35,
+   "ses": [
+    "2026-12-16",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-7": {
    "a": "Connor Scutt",
@@ -70,23 +230,71 @@
    "y": 1,
    "aa": 100.1,
    "ab": 80.76,
+   "no": 14,
+   "ses": [
+    "2026-12-13",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Connor Scutt rebounded from going 1–0 down against Carl Wilson, averaging 100.10 and converting a 167 checkout to complete a 3–1 win."
   },
   "1-0": {
    "a": "Luke Littler",
-   "b": "Adam Sevada"
+   "b": "Adam Sevada",
+   "no": 71,
+   "ses": [
+    "2026-12-20",
+    "e",
+    3
+   ]
   },
   "1-1": {
    "a": "Joe Cullen",
-   "b": "Scott Williams"
+   "b": "Scott Williams",
+   "no": 68,
+   "ses": [
+    "2026-12-20",
+    "a",
+    4
+   ]
   },
   "1-2": {
    "a": "Cor Dekker",
-   "b": "Ian White"
+   "b": "Ian White",
+   "no": 65,
+   "ses": [
+    "2026-12-20",
+    "a",
+    1
+   ]
   },
   "1-3": {
    "a": "Kevin Doets",
-   "b": "Connor Scutt"
+   "b": "Connor Scutt",
+   "no": 69,
+   "ses": [
+    "2026-12-20",
+    "e",
+    1
+   ]
   },
   "0-8": {
    "a": "James Wade",
@@ -95,6 +303,26 @@
    "y": 3,
    "aa": 83.34,
    "ab": 94.81,
+   "no": 11,
+   "ses": [
+    "2026-12-12",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
    "txt": "thumb|[[Beau Greaves (pictured) became the second woman to win a PDC World Championship match, defeating James Wade 3–0 in her opening match.]]\nThe first round (best of five sets) is taking place from 11 to 19 December. Beau Greaves became the second woman to win a PDC World Championship match, after Fallon Sherrock, with a 3–0 win over eighth seed James Wade."
   },
   "0-9": {
@@ -104,6 +332,34 @@
    "y": 2,
    "aa": 89.86,
    "ab": 92.18,
+   "no": 12,
+   "ses": [
+    "2026-12-12",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
    "txt": "Gabriel Clemens was victorious in the first match of the tournament to go to a tie-break, coming back from 2–1 down to defeat Mal Cuming 3–2."
   },
   "0-10": {
@@ -113,6 +369,26 @@
    "y": 3,
    "aa": 88.57,
    "ab": 89.84,
+   "no": 6,
+   "ses": [
+    "2026-12-12",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
    "txt": "Cameron Menzies was the first seeded player to be eliminated, with the world number 26 losing 3–0 to English debutant Jack Drayton."
   },
   "0-11": {
@@ -122,6 +398,26 @@
    "y": 0,
    "aa": 94.98,
    "ab": 86.31,
+   "no": 4,
+   "ses": [
+    "2026-12-11",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "txt": "Max Hopp hit a 155 checkout as he overturned a 2–1 deficit to beat Greg Ritchie 3–2, while Jeffrey de Graaf won the opening day's final match by defeating David Fidler 3–0."
   },
   "0-12": {
@@ -131,6 +427,30 @@
    "y": 1,
    "aa": 104.56,
    "ab": 94.95,
+   "no": 63,
+   "ses": [
+    "2026-12-19",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Ninth seed Nathan Aspinall lost the opening set of his match against Jimmy van Schie before claiming the next three to win 3–1, finishing the match with a three-dart average of 104.56."
   },
   "0-13": {
@@ -139,7 +459,27 @@
    "x": 3,
    "y": 0,
    "aa": 93.24,
-   "ab": 92.91
+   "ab": 92.91,
+   "no": 7,
+   "ses": [
+    "2026-12-12",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-14": {
    "a": "Rob Cross",
@@ -148,6 +488,26 @@
    "y": 0,
    "aa": 97.11,
    "ab": 89.81,
+   "no": 22,
+   "ses": [
+    "2026-12-14",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Rob Cross, the 2018 world champion, converted a 122 finish to complete a 3–0 victory against 58-year-old debutant Derek Coulson."
   },
   "0-15": {
@@ -156,23 +516,67 @@
    "x": 3,
    "y": 0,
    "aa": 92.34,
-   "ab": 89.43
+   "ab": 89.43,
+   "no": 62,
+   "ses": [
+    "2026-12-19",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "1-4": {
    "a": "Beau Greaves",
-   "b": "Gabriel Clemens"
+   "b": "Gabriel Clemens",
+   "no": 70,
+   "ses": [
+    "2026-12-20",
+    "e",
+    2
+   ]
   },
   "1-5": {
    "a": "Jack Drayton",
-   "b": "Jeffrey de Graaf"
+   "b": "Jeffrey de Graaf",
+   "no": 67,
+   "ses": [
+    "2026-12-20",
+    "a",
+    3
+   ]
   },
   "1-6": {
    "a": "Nathan Aspinall",
-   "b": "Callan Rydz"
+   "b": "Callan Rydz",
+   "no": 80,
+   "ses": [
+    "2026-12-21",
+    "e",
+    4
+   ]
   },
   "1-7": {
    "a": "Rob Cross",
-   "b": "Ricardo Pietreczko"
+   "b": "Ricardo Pietreczko",
+   "no": 76,
+   "ses": [
+    "2026-12-21",
+    "a",
+    4
+   ]
   },
   "0-16": {
    "a": "Luke Humphries",
@@ -181,6 +585,26 @@
    "y": 0,
    "aa": 96.76,
    "ab": 91.84,
+   "no": 39,
+   "ses": [
+    "2026-12-16",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Second seed Luke Humphries, winner of the 2024 edition, won 3–0 against Owen Bates."
   },
   "0-17": {
@@ -190,6 +614,34 @@
    "y": 2,
    "aa": 82.68,
    "ab": 83.13,
+   "no": 45,
+   "ses": [
+    "2026-12-17",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Bradley Brooks came back from 2–0 down to defeat Paul Krohne 3–2 for his first Alexandra Palace win, while Ritchie Edhouse earned his first win at the tournament in five years by beating Darius Labanauskas 3–1."
   },
   "0-18": {
@@ -198,7 +650,27 @@
    "x": 3,
    "y": 0,
    "aa": 95.53,
-   "ab": 85.17
+   "ab": 85.17,
+   "no": 56,
+   "ses": [
+    "2026-12-18",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-19": {
    "a": "Ritchie Edhouse",
@@ -207,6 +679,30 @@
    "y": 1,
    "aa": 92.25,
    "ab": 88.36,
+   "no": 42,
+   "ses": [
+    "2026-12-17",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Bradley Brooks came back from 2–0 down to defeat Paul Krohne 3–2 for his first Alexandra Palace win, while Ritchie Edhouse earned his first win at the tournament in five years by beating Darius Labanauskas 3–1."
   },
   "0-20": {
@@ -216,6 +712,30 @@
    "y": 3,
    "aa": 86.97,
    "ab": 89.9,
+   "no": 36,
+   "ses": [
+    "2026-12-16",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "txt": "Josh Rock, the 13th seed, was beaten 3–1 by Adam Gawlas in another upset, with Gawlas calling the win his \"present before Christmas\"."
   },
   "0-21": {
@@ -225,6 +745,34 @@
    "y": 3,
    "aa": 90.5,
    "ab": 90.69,
+   "no": 30,
+   "ses": [
+    "2026-12-15",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
    "txt": "James Hurrell and Charlie Manby also went to a sudden-death leg, where Manby pinned double 4 to advance to the second round."
   },
   "0-22": {
@@ -233,7 +781,27 @@
    "x": 3,
    "y": 0,
    "aa": 91.94,
-   "ab": 88.25
+   "ab": 88.25,
+   "no": 46,
+   "ses": [
+    "2026-12-17",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-23": {
    "a": "Ricky Evans",
@@ -242,23 +810,67 @@
    "y": 0,
    "aa": 88.27,
    "ab": 86.1,
+   "no": 48,
+   "ses": [
+    "2026-12-17",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "txt": "Ricky Evans converted a 170 finish en route to a 3–0 victory over Darryl Pilgrim."
   },
   "1-8": {
    "a": "Luke Humphries",
-   "b": "Bradley Brooks"
+   "b": "Bradley Brooks",
+   "no": 79,
+   "ses": [
+    "2026-12-21",
+    "e",
+    3
+   ]
   },
   "1-9": {
    "a": "William O’Connor",
-   "b": "Ritchie Edhouse"
+   "b": "Ritchie Edhouse",
+   "no": 73,
+   "ses": [
+    "2026-12-21",
+    "a",
+    1
+   ]
   },
   "1-10": {
    "a": "Adam Gawlas",
-   "b": "Charlie Manby"
+   "b": "Charlie Manby",
+   "no": 75,
+   "ses": [
+    "2026-12-21",
+    "a",
+    3
+   ]
   },
   "1-11": {
    "a": "Jermaine Wattimena",
-   "b": "Ricky Evans"
+   "b": "Ricky Evans",
+   "no": 72,
+   "ses": [
+    "2026-12-20",
+    "e",
+    4
+   ]
   },
   "0-24": {
    "a": "Jonny Clayton",
@@ -267,6 +879,34 @@
    "y": 3,
    "aa": 93.62,
    "ab": 87.45,
+   "no": 31,
+   "ses": [
+    "2026-12-15",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "txt": "I guarantee you'll be in for a really good game.\"\n\nthumb|Five-time world champion [[Raymond van Barneveld (pictured at the event) made his 34th World Championship appearance across the PDC and BDO tournaments, the most of any player in history.]]\nFifth seed Jonny Clayton trailed Joe Hunt 2–0, but the Welshman won the next two sets to take the match to a decider, hitting a 170 checkout along the way; however, Hunt took the last set for the upset 3–2 win in his tournament debut."
   },
   "0-25": {
@@ -276,6 +916,30 @@
    "y": 3,
    "aa": 86.46,
    "ab": 88.31,
+   "no": 29,
+   "ses": [
+    "2026-12-15",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "txt": "English debutant Archie Self, aged 17 years and 28 days, defeated Cristo Reyes 3–1 to become the third-youngest winner in the tournament's history, after Hopp and Littler."
   },
   "0-26": {
@@ -284,7 +948,27 @@
    "x": 3,
    "y": 0,
    "aa": 96.58,
-   "ab": 84.91
+   "ab": 84.91,
+   "no": 15,
+   "ses": [
+    "2026-12-13",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-27": {
    "a": "Kim Huybrechts",
@@ -293,6 +977,26 @@
    "y": 3,
    "aa": 86.93,
    "ab": 92.46,
+   "no": 21,
+   "ses": [
+    "2026-12-14",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "txt": "Haruki Muramatsu achieved a surprise 3–0 win over Kim Huybrechts to claim his first World Championship victory since the 2013 edition."
   },
   "0-28": {
@@ -302,6 +1006,30 @@
    "y": 1,
    "aa": 95.98,
    "ab": 86.41,
+   "no": 52,
+   "ses": [
+    "2026-12-18",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Martin Schindler, the recent Players Championship Finals winner, started his campaign with a 3–1 victory over Mario Vandenbogaerde, while PDC World Youth Championship winner Cam Crabtree beat Mickey Mansell 3–0."
   },
   "0-29": {
@@ -310,7 +1038,27 @@
    "x": 3,
    "y": 0,
    "aa": 80.93,
-   "ab": 76.27
+   "ab": 76.27,
+   "no": 37,
+   "ses": [
+    "2026-12-16",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-30": {
    "a": "Krzysztof Ratajski",
@@ -318,7 +1066,27 @@
    "x": 3,
    "y": 0,
    "aa": 97.48,
-   "ab": 88.33
+   "ab": 88.33,
+   "no": 59,
+   "ses": [
+    "2026-12-19",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-31": {
    "a": "Sebastian Białecki",
@@ -327,23 +1095,71 @@
    "y": 3,
    "aa": 89.7,
    "ab": 93.1,
+   "no": 33,
+   "ses": [
+    "2026-12-16",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
    "txt": "Christian Perez defeated Sebastian Białecki 3–1 in an upset victory to advance to the second round for the first time, having made his debut at the 2010 edition."
   },
   "1-12": {
    "a": "Joe Hunt",
-   "b": "Archie Self"
+   "b": "Archie Self",
+   "no": 78,
+   "ses": [
+    "2026-12-21",
+    "e",
+    2
+   ]
   },
   "1-13": {
    "a": "Andrew Gilding",
-   "b": "Haruki Muramatsu"
+   "b": "Haruki Muramatsu",
+   "no": 66,
+   "ses": [
+    "2026-12-20",
+    "a",
+    2
+   ]
   },
   "1-14": {
    "a": "Martin Schindler",
-   "b": "Karel Sedláček"
+   "b": "Karel Sedláček",
+   "no": 77,
+   "ses": [
+    "2026-12-21",
+    "e",
+    1
+   ]
   },
   "1-15": {
    "a": "Krzysztof Ratajski",
-   "b": "Christian Perez"
+   "b": "Christian Perez",
+   "no": 74,
+   "ses": [
+    "2026-12-21",
+    "a",
+    2
+   ]
   },
   "0-32": {
    "a": "Gian van Veen",
@@ -352,6 +1168,26 @@
    "y": 0,
    "aa": 100.95,
    "ab": 78.02,
+   "no": 19,
+   "ses": [
+    "2026-12-13",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Gian van Veen, the 2026 runner-up, averaged 100.95 and claimed all nine legs in a whitewash win against Fred Krueger."
   },
   "0-33": {
@@ -361,6 +1197,30 @@
    "y": 3,
    "aa": 89,
    "ab": 99.17,
+   "no": 51,
+   "ses": [
+    "2026-12-18",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
    "txt": "Henry Coates earned a 3–1 win in his tournament debut, eliminating two-time world champion Peter Wright."
   },
   "0-34": {
@@ -369,7 +1229,27 @@
    "x": 3,
    "y": 0,
    "aa": 88.41,
-   "ab": 82.9
+   "ab": 82.9,
+   "no": 26,
+   "ses": [
+    "2026-12-15",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-35": {
    "a": "Mensur Suljović",
@@ -377,7 +1257,27 @@
    "x": 3,
    "y": 0,
    "aa": 88.2,
-   "ab": 81.74
+   "ab": 81.74,
+   "no": 41,
+   "ses": [
+    "2026-12-17",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-36": {
    "a": "Danny Noppert",
@@ -386,6 +1286,34 @@
    "y": 2,
    "aa": 93.19,
    "ab": 83.63,
+   "no": 60,
+   "ses": [
+    "2026-12-19",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Danny Noppert was taken to a deciding set by Brayden Hall after missing four match darts, but Noppert won the next three legs to secure a 3–2 victory."
   },
   "0-37": {
@@ -394,7 +1322,31 @@
    "x": 3,
    "y": 1,
    "aa": 93.6,
-   "ab": 86.8
+   "ab": 86.8,
+   "no": 25,
+   "ses": [
+    "2026-12-15",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-38": {
    "a": "Gary Anderson",
@@ -403,6 +1355,26 @@
    "y": 0,
    "aa": 93.94,
    "ab": 77.89,
+   "no": 20,
+   "ses": [
+    "2026-12-13",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Two-time world champion Gary Anderson also triumphed without dropping a leg, whitewashing Jurjen van der Velde to progress to the second round."
   },
   "0-39": {
@@ -412,23 +1384,67 @@
    "y": 0,
    "aa": 105.98,
    "ab": 89.3,
+   "no": 24,
+   "ses": [
+    "2026-12-14",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Michael Smith, the 2023 world champion, hit a 167 checkout before sealing a 3–0 victory over Brody Klinge with a three-dart average of 105.98."
   },
   "1-16": {
    "a": "Gian van Veen",
-   "b": "Henry Coates"
+   "b": "Henry Coates",
+   "no": 87,
+   "ses": [
+    "2026-12-22",
+    "e",
+    3
+   ]
   },
   "1-17": {
    "a": "Daryl Gurney",
-   "b": "Mensur Suljović"
+   "b": "Mensur Suljović",
+   "no": 81,
+   "ses": [
+    "2026-12-22",
+    "a",
+    1
+   ]
   },
   "1-18": {
    "a": "Danny Noppert",
-   "b": "Justin Hood"
+   "b": "Justin Hood",
+   "no": 83,
+   "ses": [
+    "2026-12-22",
+    "a",
+    3
+   ]
   },
   "1-19": {
    "a": "Gary Anderson",
-   "b": "Michael Smith"
+   "b": "Michael Smith",
+   "no": 86,
+   "ses": [
+    "2026-12-22",
+    "e",
+    2
+   ]
   },
   "0-40": {
    "a": "Ross Smith",
@@ -437,6 +1453,30 @@
    "y": 1,
    "aa": 99.47,
    "ab": 90.57,
+   "no": 23,
+   "ses": [
+    "2026-12-14",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Sixth seed Ross Smith, the reigning European Championship and World Series of Darts Finals champion, faced Rusty-Jake Rodriguez in a rematch of their meeting at the 2026 Grand Slam of Darts, where Rodriguez was victorious; Smith avenged his loss by winning 3–1 for his first World Championship victory in three years."
   },
   "0-41": {
@@ -446,6 +1486,26 @@
    "y": 0,
    "aa": 104.01,
    "ab": 92.53,
+   "no": 34,
+   "ses": [
+    "2026-12-16",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Rob Owen averaged 104.01 on his way to beating David Cameron 3–0."
   },
   "0-42": {
@@ -454,7 +1514,27 @@
    "x": 3,
    "y": 0,
    "aa": 97.73,
-   "ab": 86.42
+   "ab": 86.42,
+   "no": 10,
+   "ses": [
+    "2026-12-12",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "0-43": {
    "a": "Madars Razma",
@@ -462,7 +1542,31 @@
    "x": 1,
    "y": 3,
    "aa": 85.23,
-   "ab": 87.22
+   "ab": 87.22,
+   "no": 17,
+   "ses": [
+    "2026-12-13",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
   },
   "0-44": {
    "a": "Stephen Bunting",
@@ -471,6 +1575,26 @@
    "y": 0,
    "aa": 86.2,
    "ab": 82.87,
+   "no": 44,
+   "ses": [
+    "2026-12-17",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "txt": "Stephen Bunting also won 3–0, defeating Motomu Sakai in a match where both players struggled on the doubles."
   },
   "0-45": {
@@ -479,7 +1603,27 @@
    "x": 3,
    "y": 0,
    "aa": 82.42,
-   "ab": 75.31
+   "ab": 75.31,
+   "no": 18,
+   "ses": [
+    "2026-12-13",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-46": {
    "a": "Dirk van Duijvenbode",
@@ -487,7 +1631,31 @@
    "x": 3,
    "y": 1,
    "aa": 88.92,
-   "ab": 88.83
+   "ab": 88.83,
+   "no": 43,
+   "ses": [
+    "2026-12-17",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-47": {
    "a": "Raymond van Barneveld",
@@ -496,23 +1664,71 @@
    "y": 1,
    "aa": 84.73,
    "ab": 72.82,
+   "no": 38,
+   "ses": [
+    "2026-12-16",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Five-time world champion Raymond van Barneveld, making his 34th World Championship appearance in total, earned his first Alexandra Palace win in three years by defeating Gemma Hayter 3–1."
   },
   "1-20": {
    "a": "Ross Smith",
-   "b": "Robert Owen"
+   "b": "Robert Owen",
+   "no": 88,
+   "ses": [
+    "2026-12-22",
+    "e",
+    4
+   ]
   },
   "1-21": {
    "a": "Niels Zonneveld",
-   "b": "Paolo Nebrida"
+   "b": "Paolo Nebrida",
+   "no": 82,
+   "ses": [
+    "2026-12-22",
+    "a",
+    2
+   ]
   },
   "1-22": {
    "a": "Stephen Bunting",
-   "b": "Lukas Wenig"
+   "b": "Lukas Wenig",
+   "no": 84,
+   "ses": [
+    "2026-12-22",
+    "a",
+    4
+   ]
   },
   "1-23": {
    "a": "Dirk van Duijvenbode",
-   "b": "Raymond van Barneveld"
+   "b": "Raymond van Barneveld",
+   "no": 85,
+   "ses": [
+    "2026-12-22",
+    "e",
+    1
+   ]
   },
   "0-48": {
    "a": "Gerwyn Price",
@@ -521,6 +1737,34 @@
    "y": 3,
    "aa": 90.11,
    "ab": 92.52,
+   "no": 47,
+   "ses": [
+    "2026-12-17",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "txt": "Gerwyn Price, who won the tournament in 2021, hit a 167 checkout to take the opening set against Raymond Smith. In his post-match interview, Smith alluded to Price not looking \"100 per cent\" during preparations, while also stating that he did not travel a long way for nothing."
   },
   "0-49": {
@@ -529,7 +1773,27 @@
    "x": 3,
    "y": 0,
    "aa": 96.69,
-   "ab": 89.03
+   "ab": 89.03,
+   "no": 27,
+   "ses": [
+    "2026-12-15",
+    "a",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   "0-50": {
    "a": "Niko Springer",
@@ -538,6 +1802,34 @@
    "y": 2,
    "aa": 91.25,
    "ab": 84.55,
+   "no": 40,
+   "ses": [
+    "2026-12-16",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
    "txt": "Meanwhile, Niko Springer achieved his first Alexandra Palace win by beating Tom Bissell 3–2 in a tie-break, having trailed 1–0 and 2–1."
   },
   "0-51": {
@@ -548,6 +1840,34 @@
    "aa": 91.28,
    "ab": 90.99,
    "fa": "IRL",
+   "no": 49,
+   "ses": [
+    "2026-12-18",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     6
+    ]
+   ],
    "txt": "Japanese debutant Ryuta Arihara's 90-minute contest with Brendan Dolan ended with Arihara prevailing in a sudden-death leg, having missed four match darts to win earlier."
   },
   "0-52": {
@@ -557,6 +1877,34 @@
    "y": 2,
    "aa": 95.96,
    "ab": 100.3,
+   "no": 28,
+   "ses": [
+    "2026-12-15",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     6,
+     5
+    ]
+   ],
    "txt": "Ryan Searle, a semi-finalist the previous year, won the first eight legs of his match against Tom Sykes to go one away from a whitewash victory. Sykes found his way into the contest after Searle missed match darts, compiling his own run of eight legs to come close to victory himself, but Sykes was unable to complete the comeback as the pair entered a tie-break. At 5–5 in legs in the deciding set, the winner was decided in a sudden-death leg, where Searle converted an 81 checkout on the bullseye to prevail 3–2, having survived six match darts in total from Sykes. Searle and Sykes hit a combined 21 maximums, the most in an opening-round World Championship match."
   },
   "0-53": {
@@ -567,6 +1915,26 @@
    "aa": 84.27,
    "ab": 86.8,
    "fa": "IRL",
+   "no": 53,
+   "ses": [
+    "2026-12-18",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
    "txt": "Martin Schindler, the recent Players Championship Finals winner, started his campaign with a 3–1 victory over Mario Vandenbogaerde, while PDC World Youth Championship winner Cam Crabtree beat Mickey Mansell 3–0."
   },
   "0-54": {
@@ -576,6 +1944,30 @@
    "y": 1,
    "aa": 97.54,
    "ab": 85.96,
+   "no": 64,
+   "ses": [
+    "2026-12-19",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1."
   },
   "0-55": {
@@ -585,23 +1977,67 @@
    "y": 3,
    "aa": 86.48,
    "ab": 90.23,
+   "no": 57,
+   "ses": [
+    "2026-12-19",
+    "a",
+    1
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
    "txt": "Following a 3–0 win for Hong Kong's Man Lok Leung over Richard Veenstra, India's Nitin Kumar became Asia's sixth player to advance to the second round—the most in tournament history—by beating Mike De Decker 3–2."
   },
   "1-24": {
    "a": "Raymond Smith",
-   "b": "Alan Soutar"
+   "b": "Alan Soutar",
+   "no": 91,
+   "ses": [
+    "2026-12-23",
+    "a",
+    3
+   ]
   },
   "1-25": {
    "a": "Niko Springer",
-   "b": "Ryuta Arihara"
+   "b": "Ryuta Arihara",
+   "no": 89,
+   "ses": [
+    "2026-12-23",
+    "a",
+    1
+   ]
   },
   "1-26": {
    "a": "Ryan Searle",
-   "b": "Cam Crabtree"
+   "b": "Cam Crabtree",
+   "no": 94,
+   "ses": [
+    "2026-12-23",
+    "e",
+    2
+   ]
   },
   "1-27": {
    "a": "Luke Woodhouse",
-   "b": "Man Lok Leung"
+   "b": "Man Lok Leung",
+   "no": 92,
+   "ses": [
+    "2026-12-23",
+    "a",
+    4
+   ]
   },
   "0-56": {
    "a": "Michael van Gerwen",
@@ -610,6 +2046,26 @@
    "y": 0,
    "aa": 96.19,
    "ab": 93.96,
+   "no": 55,
+   "ses": [
+    "2026-12-18",
+    "e",
+    3
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "\"I know I am a lot better than that, but sometimes you've got to win ugly,\" said Bunting afterwards.\n\nthumb|India's [[Nitin Kumar (pictured at the event) was one of an unprecedented six Asian players to reach the second round.]]\nThree-time world champion Michael van Gerwen was taken to deciding legs in the first two sets of his match with Portuguese debutant José Marquês, which he won, before taking the third set for a 3–0 victory."
   },
   "0-57": {
@@ -619,6 +2075,30 @@
    "y": 1,
    "aa": 94.46,
    "ab": 85.28,
+   "no": 54,
+   "ses": [
+    "2026-12-18",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "txt": "From 2–0 up, Keane Barry was almost taken to a deciding set by Fallon Sherrock after missing six match darts, but Sherrock then missed doubles of her own to allow Barry to claim the 3–1 win."
   },
   "0-58": {
@@ -628,6 +2108,34 @@
    "y": 2,
    "aa": 89.49,
    "ab": 81.87,
+   "no": 50,
+   "ses": [
+    "2026-12-18",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Ryan Joyce overturned a 2–0 deficit to beat Leon Weber 3–2, completing the match with a 147 checkout."
   },
   "0-59": {
@@ -637,6 +2145,34 @@
    "y": 3,
    "aa": 84.54,
    "ab": 85.88,
+   "no": 61,
+   "ses": [
+    "2026-12-19",
+    "e",
+    1
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
    "txt": "Following a 3–0 win for Hong Kong's Man Lok Leung over Richard Veenstra, India's Nitin Kumar became Asia's sixth player to advance to the second round—the most in tournament history—by beating Mike De Decker 3–2."
   },
   "0-60": {
@@ -645,7 +2181,35 @@
    "x": 3,
    "y": 2,
    "aa": 95.55,
-   "ab": 93.05
+   "ab": 93.05,
+   "no": 8,
+   "ses": [
+    "2026-12-12",
+    "a",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
   },
   "0-61": {
    "a": "Max Hopp",
@@ -654,6 +2218,34 @@
    "y": 2,
    "aa": 97.73,
    "ab": 93.94,
+   "no": 2,
+   "ses": [
+    "2026-12-11",
+    "e",
+    2
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
    "txt": "Max Hopp hit a 155 checkout as he overturned a 2–1 deficit to beat Greg Ritchie 3–2, while Jeffrey de Graaf won the opening day's final match by defeating David Fidler 3–0."
   },
   "0-62": {
@@ -663,6 +2255,34 @@
    "y": 2,
    "aa": 92.09,
    "ab": 86.92,
+   "no": 32,
+   "ses": [
+    "2026-12-15",
+    "e",
+    4
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     2
+    ]
+   ],
    "txt": "Damon Heta almost squandered a two-set lead against Anton Östlund, but the Australian hit double 8 to halt the comeback and win 3–2 in a tie-break."
   },
   "0-63": {
@@ -671,23 +2291,67 @@
    "x": 3,
    "y": 0,
    "aa": 88.32,
-   "ab": 80.43
+   "ab": 80.43,
+   "no": 58,
+   "ses": [
+    "2026-12-19",
+    "a",
+    2
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ]
   },
   "1-28": {
    "a": "Michael van Gerwen",
-   "b": "Keane Barry"
+   "b": "Keane Barry",
+   "no": 95,
+   "ses": [
+    "2026-12-23",
+    "e",
+    3
+   ]
   },
   "1-29": {
    "a": "Ryan Joyce",
-   "b": "Nitin Kumar"
+   "b": "Nitin Kumar",
+   "no": 90,
+   "ses": [
+    "2026-12-23",
+    "a",
+    2
+   ]
   },
   "1-30": {
    "a": "Wessel Nijman",
-   "b": "Max Hopp"
+   "b": "Max Hopp",
+   "no": 93,
+   "ses": [
+    "2026-12-23",
+    "e",
+    1
+   ]
   },
   "1-31": {
    "a": "Damon Heta",
-   "b": "Dave Chisnall"
+   "b": "Dave Chisnall",
+   "no": 96,
+   "ses": [
+    "2026-12-23",
+    "e",
+    4
+   ]
   }
  },
  "hc": {
