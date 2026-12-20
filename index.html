@@ -53,6 +53,7 @@ header{background:var(--band);color:#fff}
 nav{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff}
 nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;padding:0 14px;min-height:50px;display:flex;align-items:center;font-weight:600;border-bottom:3px solid transparent;opacity:.75}
+nav a[hidden]{display:none}
 nav a[aria-current=page]{border-color:var(--red);opacity:1}
 main{padding-block:22px 40px}
 section[hidden]{display:none}
@@ -187,6 +188,36 @@ dialog::backdrop{background:rgba(10,6,7,.6)}
 .inst img{border-radius:10px;flex:none}
 .inst span{flex:1}
 .inst .x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px}
+/* Tippspiel */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tcol{display:grid;gap:18px}
+.tform{display:grid;gap:10px;margin-top:12px;max-width:420px}
+.tform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.tform input{font-size:16px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.btn{background:var(--red);border:1px solid var(--red);color:#fff;border-radius:999px;padding:8px 18px;min-height:46px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.err{color:var(--redt);font-weight:600;margin:0}
+.tm{padding:14px 0;border-top:1px solid var(--line)}
+.tm:first-of-type{border-top:0}
+.tmh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.tmh b{color:var(--grn);white-space:nowrap}
+.trow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:8px}
+.trow>span{font-weight:600;line-height:1.2}
+.tch{display:flex;flex-wrap:wrap;gap:6px}
+.tch button{flex:1 0 46px;max-width:72px;min-height:44px;border:1px solid var(--line);background:var(--chip);border-radius:8px;cursor:pointer;font:700 18px "Barlow Condensed",sans-serif}
+.tch button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tres{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pts{font:700 18px "Barlow Condensed",sans-serif;border-radius:6px;padding:2px 10px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.pts.p1,.pts.p3{background:var(--grnbg);color:var(--grn)}
+.ttab{width:100%;border-collapse:collapse;font-size:15px}
+.ttab th{font-size:13px;color:var(--mute);font-weight:600;text-align:end;padding:6px}
+.ttab td{padding:0 6px;text-align:end;border-top:1px solid var(--line);height:46px}
+.ttab th:nth-child(2),.ttab td:nth-child(2){text-align:start;width:100%}
+.ttab td:last-child{font:700 22px "Barlow Condensed",sans-serif;color:var(--redt)}
+.ttab .me td{background:var(--favbg)}
+.ttab button{background:none;border:0;padding:0;min-height:44px;width:100%;text-align:start;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+@media(max-width:560px){nav .wrap{padding:0 4px;gap:0;justify-content:space-between}nav a{padding:0 6px;font-size:14px}.trow{grid-template-columns:minmax(0,1fr)}}
 a{color:var(--redt)}
 @media(max-width:560px){.top{grid-template-columns:minmax(0,1fr)}#board{display:none}.tl span{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em}.score{font-size:24px}.mid{min-width:52px}}
 </style>
@@ -204,7 +235,7 @@ a{color:var(--redt)}
  </div>
 </header>
 <nav aria-label="Bereiche"><div class="wrap" id="tabs">
- <a href="#spieltage">Spieltage</a><a href="#turnierbaum">Turnierbaum</a><a href="#statistik">Statistik</a><a href="#spieler">Spieler</a>
+ <a href="#spieltage">Spieltage</a><a href="#tippspiel" id="tnav" hidden>Tippspiel</a><a href="#turnierbaum">Turnierbaum</a><a href="#statistik">Statistik</a><a href="#spieler">Spieler</a>
 </div></nav>
 <main class="wrap">
 <div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="44" height="44"><span id="instTxt"></span><button type="button" class="chip" id="instBtn" hidden>Installieren</button><button type="button" class="x" id="instX" aria-label="Hinweis schließen">×</button></div>
@@ -217,6 +248,23 @@ a{color:var(--redt)}
  <div class="days" id="days" aria-label="Spieltage"></div>
  <div class="dh"><h2 id="dtitle"></h2><div class="bar" id="f1"></div></div>
  <div class="sess" id="sess"></div>
+</section>
+
+<section id="v-tippspiel" hidden>
+ <h2>Tippspiel ab dem Sechzehntelfinale</h2>
+ <div class="tgrid">
+  <div class="tcol">
+   <div class="card" id="tk"></div>
+   <div class="card"><h3>Deine Tipps</h3><div id="tmein"></div></div>
+  </div>
+  <div class="tcol">
+   <div class="card"><h3>Tabelle</h3><div id="ttab"></div></div>
+   <div class="card"><h3>So funktioniert es</h3>
+    <p>Genaues Ergebnis: <b>3 Punkte</b>. Nur der Sieger richtig: <b>1 Punkt</b>. Bei gleichen Punkten zählt, wer mehr genaue Ergebnisse hat.</p>
+    <p>Tippen und ändern kannst du, bis die Session beginnt, also meist 13:30 oder 20:00 Uhr. Erst danach sehen alle deinen Tipp. Einsteigen geht jederzeit, verpasste Spiele zählen 0 Punkte.</p>
+    <p class="note">Nur zum Spaß, ohne Einsatz und ohne Gewinne. Gespeichert werden dein Benutzername, dein Passwort (verschlüsselt) und deine Tipps. Name und Punkte sehen alle in der Tabelle, nimm also am besten einen Spitznamen. Mit „Konto löschen“ ist alles wieder weg.</p></div>
+  </div>
+ </div>
 </section>
 
 <section id="v-turnierbaum" hidden>
@@ -514,8 +562,11 @@ function openM(id){
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 // Navigation
-const VIEWS=['spieltage','turnierbaum','statistik','spieler'];
-const RENDER={spieltage:vDays,turnierbaum:vBaum,statistik:vStat,spieler:vSpieler};
+// Zugang zur Tippspiel-Datenbank (Supabase). Der Schlüssel ist der öffentliche („publishable“/„anon“) und darf hier stehen.
+// Solange url leer ist, bleibt das Tippspiel in der App unsichtbar.
+const TIPP={url:'https://siesumtdkgnwnjylxzaf.supabase.co',key:'sb_publishable_rZJx6Z_fm6dXCJrKeCc-Ew_PXApUpB9'};
+const VIEWS=['spieltage','turnierbaum','statistik','spieler'].concat(TIPP.url?['tippspiel']:[]);
+const RENDER={spieltage:vDays,turnierbaum:vBaum,statistik:vStat,spieler:vSpieler,tippspiel:()=>vTipp()};
 const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'spieltage'};
 function show(){const v=cur();VIEWS.forEach(k=>{$('v-'+k).hidden=k!==v});
  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));RENDER[v]()}
@@ -533,6 +584,109 @@ document.addEventListener('click',e=>{
 });
 $('q2').addEventListener('input',vSpieler);
 addEventListener('hashchange',show);
+// ===== Tippspiel =====
+// Server rechnet nur Anmeldung, Tippschluss und Geheimhaltung; die Punkte rechnet die App aus den Ergebnissen.
+let tu=null,ts=null,tErr='',tMode='neu',tMsg={},tKey='',tDelta=0,tLoad=false;
+try{tu=JSON.parse(localStorage.getItem('dwm27-tipp')||'null')}catch(e){}
+const setTu=v=>{tu=v;try{v?localStorage.setItem('dwm27-tipp',JSON.stringify(v)):localStorage.removeItem('dwm27-tipp')}catch(e){}};
+const tRN=r=>r===2?'Sechzehntelfinale':RN[r];
+async function rpc(fn,body){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ try{const r=await fetch(TIPP.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:TIPP.key},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return await r.json()
+ }catch(e){return {fehler:'Keine Verbindung zum Tippspiel. Bitte versuche es gleich noch einmal.',netz:true}}finally{clearTimeout(t)}
+}
+async function tSync(){
+ if(!TIPP.url||tLoad)return;tLoad=true;
+ const z=tu&&tu.token,j=await rpc('tipp_stand',{p_token:z||null});tLoad=false;
+ if((tu&&tu.token||null)!==(z||null))return tSync(); // inzwischen an- oder abgemeldet
+ if(j.fehler)tErr=j.fehler;else{tErr='';ts=j;tDelta=new Date(j.jetzt)-Date.now();if(tu&&!j.ich){setTu(null);tErr='Du wurdest abgemeldet. Bitte melde dich neu an.'}}
+ if(cur()==='tippspiel')vTipp();
+}
+const tEnd=m=>ts&&ts.spiele[m.id]?new Date(ts.spiele[m.id]):null;
+const tOpen=m=>{const e=tEnd(m);return !!e&&!played(m)&&Date.now()+tDelta<e};
+const tPts=(t,m)=>!t||!played(m)?null:t[0]===m.x&&t[1]===m.y?3:(t[0]>t[1])===(m.x>m.y)?1:0;
+const tGames=()=>ALL.filter(m=>m.r>=2&&pa(m)&&pb(m)).sort((a,b)=>at(a)-at(b)||(a.ord||0)-(b.ord||0)||a.i-b.i);
+const ptsTag=p=>p==null?'':`<span class="pts p${p}">${p} ${p===1?'Punkt':'Punkte'}</span>`;
+const tLine=(m,t)=>`<div class="tm"><div class="tmh"><span>${tRN(m.r)}</span><span>${played(m)?'Endstand '+m.x+':'+m.y:'läuft oder Ergebnis folgt'}</span></div><div class="tres"><span><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br>${t?'Tipp: '+t[0]+':'+t[1]:'Kein Tipp'}</span>${ptsTag(tPts(t,m))}</div></div>`;
+function tKonto(){
+ const k=tu?'u'+tu.name:'g'+tMode;if(k===tKey)return;tKey=k; // Eingaben beim Aktualisieren nicht löschen
+ $('tk').innerHTML=tu?`<h3>Hallo ${esc(tu.name)}!</h3><p id="trang"></p><div class="bar"><button type="button" class="btn" data-t="teilen">Freunde einladen</button><button type="button" class="chip" data-t="tab">Zur Tabelle</button><button type="button" class="chip" data-t="ab">Abmelden</button><button type="button" class="chip" data-t="weg">Konto löschen</button></div><p class="note" id="tinfo" role="status"></p>`
+ :`<h3>Mitmachen</h3><div class="bar" style="margin-top:10px"><button type="button" class="chip" data-tm="neu" aria-pressed="${tMode==='neu'}">Neuer Benutzer</button><button type="button" class="chip" data-tm="alt" aria-pressed="${tMode==='alt'}">Anmelden</button></div>
+ <form class="tform" id="tf"><label>Benutzername<input name="n" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Passwort (mindestens 6 Zeichen)<input name="p" type="password" required minlength="6" maxlength="50" autocomplete="${tMode==='neu'?'new-password':'current-password'}"></label><p class="err" id="tferr" role="alert" hidden></p><button class="btn">${tMode==='neu'?'Benutzer erstellen':'Anmelden'}</button></form>
+ ${tMode==='neu'?'<p class="note">Merk dir dein Passwort gut: Es lässt sich nicht zurücksetzen. Nimm keines, das du woanders benutzt.</p>':''}`;
+}
+function vTipp(){
+ if(!TIPP.url)return;
+ tKonto();
+ const err=tErr?`<p class="err" role="status">${esc(tErr)}</p>`:'';
+ const g=tGames(),me=ts&&tu?ts.meine:{},open=g.filter(tOpen),wait=g.filter(m=>!played(m)&&ts&&!tEnd(m)),done=g.filter(m=>ts&&!open.includes(m)&&!wait.includes(m)).reverse();
+ let h=err;
+ if(!ts)h+=tErr?'':'<p class="empty">Wird geladen …</p>';
+ else{
+  if(!g.length)h+='<p>Los geht es am 27. Dezember mit dem Sechzehntelfinale. Die Spiele erscheinen hier, sobald die Paarungen feststehen. Deinen Benutzer kannst du jetzt schon erstellen.</p>';
+  if(open.length&&!tu)h+=`<p>${open.length} ${open.length===1?'Spiel ist':'Spiele sind'} zum Tippen offen. Erstelle einen Benutzer oder melde dich an, dann geht es los.</p>`;
+  if(tu&&open.length){
+   h+=`<p class="note">Tippe auf das Ergebnis, das du erwartest. Es wird sofort gespeichert. ${open.filter(m=>me[m.id]).length} von ${open.length} getippt.</p>`;
+   h+=open.map(m=>{const need=(BO[m.r]+1)/2,t=me[m.id],ms=tMsg[m.id];
+    const row=k=>`<div class="trow"><span>${esc((k?pb(m):pa(m)).n)} gewinnt</span><span class="tch">${Array.from({length:need},(_,l)=>{const x=k?l:need,y=k?need:l;return `<button type="button" data-tip="${m.id},${x},${y}" aria-pressed="${!!t&&t[0]===x&&t[1]===y}" aria-label="Tipp ${esc(pa(m).n)} ${x}, ${esc(pb(m).n)} ${y}">${x}:${y}</button>`}).join('')}</span></div>`;
+    return `<div class="tm"><div class="tmh"><span>${tRN(m.r)} · bis ${esc(fmtShort(tEnd(m)))}, ${hm(tEnd(m))} Uhr</span>${t&&!ms?'<b>Getippt ✓</b>':''}</div>${row(0)}${row(1)}${ms?`<p class="${ms.e?'err':'note'}" role="status">${esc(ms.t)}</p>`:''}</div>`}).join('');
+  }
+  if(wait.length)h+=`<h3 style="margin-top:14px">Noch ohne Termin</h3><p class="note">Tippen geht, sobald die PDC das Spiel angesetzt hat.</p>`+wait.map(m=>`<div class="tm"><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br><span class="note">${tRN(m.r)}</span></div>`).join('');
+  if(tu&&done.length)h+=`<h3 style="margin-top:14px">Abgeschlossen</h3>`+done.map(m=>tLine(m,me[m.id])).join('');
+  if(tu&&g.length&&!open.length&&!wait.length)h='<p class="note">Gerade ist kein Spiel zum Tippen offen. Das nächste erscheint, sobald die Paarung feststeht.</p>'+h;
+ }
+ const f=document.activeElement&&document.activeElement.dataset.tip;
+ $('tmein').innerHTML=h;
+ if(f){const b=$('tmein').querySelector(`[data-tip="${f}"]`);if(b)b.focus({preventScroll:true})}
+ // Tabelle
+ if(!ts){$('ttab').innerHTML=tErr?'<p class="empty">Gerade nicht erreichbar.</p>':'<p class="empty">Wird geladen …</p>';return}
+ const R=Object.entries(ts.alle).map(([n,t])=>{let p=0,e=0,s=0;for(const[id,v]of Object.entries(t)){const q=BYID[id]?tPts(v,BYID[id]):null;if(q===3)e++;else if(q===1)s++;p+=q||0}return {n,p,e,s}}).sort((a,b)=>b.p-a.p||b.e-a.e||a.n.localeCompare(b.n,'de'));
+ R.forEach((r,i)=>{const v=R[i-1];r.k=v&&v.p===r.p&&v.e===r.e?v.k:i+1});
+ const ich=tu&&R.find(r=>r.n===tu.name);if($('trang'))$('trang').textContent=ich?`Du bist auf Platz ${ich.k} von ${R.length} mit ${ich.p} ${ich.p===1?'Punkt':'Punkten'}.`:'Du bist dabei.';
+ $('ttab').innerHTML=R.length?`<table class="ttab"><thead><tr><th>Platz</th><th>Name</th><th>Genau</th><th>Sieger</th><th>Punkte</th></tr></thead><tbody>${R.map(r=>`<tr class="${tu&&r.n===tu.name?'me':''}"><td>${r.k}.</td><td><button type="button" data-tn="${esc(r.n)}" aria-label="Tipps von ${esc(r.n)} ansehen">${esc(r.n)}</button></td><td>${r.e}</td><td>${r.s}</td><td>${r.p}</td></tr>`).join('')}</tbody></table><p class="note">Tippe auf einen Namen, um die Tipps der schon begonnenen Spiele zu sehen.</p>`:'<p class="empty">Noch macht niemand mit. Sei der Erste!</p>';
+}
+function tPerson(n){
+ const t=ts&&ts.alle[n];if(!t)return;const l=tGames().filter(m=>t[m.id]).reverse();
+ $('dc').innerHTML=`<div class="dtop"><div><h2 id="dh">${esc(n)}</h2><p>Tipps im Tippspiel</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div>${l.length?l.map(m=>tLine(m,t[m.id])).join(''):'<p class="empty">Noch keine sichtbaren Tipps. Tipps werden erst gezeigt, wenn die Session begonnen hat.</p>'}</div></div>`;
+ try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
+}
+if(TIPP.url){
+ $('tnav').hidden=false;
+ $('v-tippspiel').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('.btn'),er=$('tferr');b.disabled=true;er.hidden=true;
+  const j=await rpc(tMode==='neu'?'tipp_registrieren':'tipp_anmelden',{p_name:f.elements.n.value,p_passwort:f.elements.p.value});
+  b.disabled=false;if(j.fehler){er.textContent=j.fehler;er.hidden=false;return}
+  setTu({token:j.token,name:j.name});tErr='';vTipp();tSync();
+ });
+ $('v-tippspiel').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-tm],[data-tip],[data-tn],[data-t]');if(!b)return;const d=b.dataset;
+  if(d.tm){tMode=d.tm;tKonto()}
+  else if(d.tn!=null)tPerson(d.tn);
+  else if(d.tip){
+   const [id,x,y]=d.tip.split(','),old=ts.meine[id],neu=[+x,+y];
+   ts.meine[id]=neu;tMsg[id]={t:'Wird gespeichert …'};vTipp();
+   const j=await rpc('tipp_abgeben',{p_token:tu&&tu.token,p_spiel:id,p_x:+x,p_y:+y});
+   if(ts.meine[id]===neu){ // sonst wurde schon ein neuerer Tipp angetippt
+    if(j.fehler){if(old)ts.meine[id]=old;else delete ts.meine[id];tMsg[id]={t:'Nicht gespeichert. '+j.fehler,e:1};if(j.abgemeldet){setTu(null);tErr=j.fehler}}else delete tMsg[id];
+    vTipp();
+   }
+  }
+  else if(d.t==='teilen'){const u=location.origin+location.pathname+'#tippspiel',x={title:'Darts-WM Tippspiel',text:'Mach mit beim Tippspiel zur Darts-WM!',url:u};
+   if(navigator.share)navigator.share(x).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{$('tinfo').textContent='Link kopiert.'},()=>{$('tinfo').textContent=u})}
+  else if(d.t==='tab')$('ttab').parentElement.scrollIntoView({block:'start'});
+  else if(d.t==='ab'){const z=tu.token;setTu(null);tMode='alt';tMsg={};vTipp();rpc('tipp_abmelden',{p_token:z}).then(tSync)}
+  else if(d.t==='weg'){
+   if(!d.ok){d.ok=1;b.textContent='Wirklich löschen?';$('tinfo').textContent='Dein Benutzer und alle deine Tipps werden endgültig gelöscht.';return}
+   const j=await rpc('tipp_loeschen',{p_token:tu.token});if(j.fehler&&!j.abgemeldet){$('tinfo').textContent=j.fehler;return}
+   setTu(null);tMode='neu';tMsg={};vTipp();tSync()}
+ });
+ addEventListener('hashchange',()=>{if(cur()==='tippspiel')tSync()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur()==='tippspiel')tSync()});
+ setInterval(()=>{if(!document.hidden&&cur()==='tippspiel')tSync()},6e4);
+ if(cur()==='tippspiel')tSync();
+}
+
 board();vTop();show();
 
 // ===== Ergebnisse laden =====
