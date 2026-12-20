@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:46:14.271Z",
+ "updated": "2026-12-20T14:32:49.090Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -279,11 +279,31 @@
   "1-2": {
    "a": "Cor Dekker",
    "b": "Ian White",
+   "x": 3,
+   "y": 1,
    "no": 65,
    "ses": [
     "2026-12-20",
     "a",
     1
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "1-3": {
@@ -295,6 +315,9 @@
     "e",
     1
    ]
+  },
+  "2-1": {
+   "a": "Cor Dekker"
   },
   "0-8": {
    "a": "James Wade",
