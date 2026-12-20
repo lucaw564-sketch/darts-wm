@@ -110,20 +110,29 @@ function checkout(text) {
 // Namen vergleichbar machen (Akzente, Apostrophe, Groß/klein)
 const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`]/g, "'").replace(/ł/g, 'l').toLowerCase().trim();
 
-// Spielplan-Tabellen: Spielnummer, Spieler und Satzergebnisse (Legs pro Satz)
+// Spielplan-Tabellen: Spielnummer, Runde, Termin (Tag, Nachmittag/Abend, Reihenfolge), Spieler und Legs pro Satz
+const MON = { january: 1, november: 11, december: 12 };
+const roundOf = no => [64, 96, 112, 120, 124, 126, 127].findIndex(max => no <= max);
 function schedule(text) {
   const a = text.indexOf('==Schedule=='), b = text.indexOf('==Draw==');
   if (a < 0 || b < 0) return [];
   const rows = [];
+  let date = null, slot = null, ord = 0;
+  const name = c => (team((c || '').replace(/^\s*(?:(?:style|rowspan|colspan|align|class)\s*=\s*(?:"[^"]*"|\S+)\s*)+\|?/i, ''))?.name || '')
+    .replace(/\s+\d{2,3}\.\d{1,2}\s*$/, '');
   for (const line of text.slice(a, b).split('\n')) {
+    const day = line.match(/title\s*=[^\d|}]*(\d{1,2})\s+([A-Z][a-z]+)\s+(20\d\d)/);
+    const mon = day && MON[day[2].toLowerCase()];
+    if (mon) { date = `${day[3]}-${String(mon).padStart(2, '0')}-${day[1].padStart(2, '0')}`; slot = null; }
+    const cap = line.match(/^\|\+.*?(Afternoon|Evening)/i);
+    if (cap) { slot = cap[1][0].toLowerCase(); ord = 0; }
     const no = line.match(/^\|\s*'''(\d{1,3})'''/);
     if (!no) continue;
-    const cells = line.split('||').map(c => c.trim());
-    const si = cells.findIndex(c => /dart score/.test(c));
-    if (si < 1) continue;
-    const name = c => clean(c.replace(/\s+\d{2,3}\.\d{1,2}\s*$/, '')).replace(/\s+\d{2,3}\.\d{1,2}$/, '');
-    const sets = cells.slice(si + 1).map(c => c.match(/dart score\|(\d+)\|(\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
-    rows.push({ no: +no[1], p1: name(cells[si - 1]), p2: name(cells[si + 1] || ''), sets });
+    ord++;
+    const cells = line.replace(/\{\{[^{}]*\}\}/g, t => t.replace(/\|\|+/g, '|')).split('||').map(c => c.trim()).slice(1);
+    if (/^(?:rowspan[^|]*\|\s*)?(?:\d|QF|SF|F)$/.test(cells[0] || '')) cells.shift();
+    const sets = cells.slice(3).map(c => c.match(/dart score\|(\d+)\|(\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
+    rows.push({ no: +no[1], r: roundOf(+no[1]), ses: date && slot ? [date, slot, ord] : undefined, p1: name(cells[0]), p2: name(cells[2]), sets });
   }
   return rows;
 }
@@ -148,12 +157,14 @@ export function build(text) {
   const last = n => norm(n).split(' ').slice(-1)[0];
   for (const row of schedule(text)) {
     const [p1, p2] = [norm(row.p1), norm(row.p2)];
-    for (const m of Object.values(matches)) {
+    // Jeder Spieler kommt pro Runde nur einmal vor: ein übereinstimmender Name genügt
+    for (const [id, m] of Object.entries(matches)) {
+      if (+id.split('-')[0] !== row.r) continue;
       const [a, b] = [norm(m.a), norm(m.b)];
-      if (!a || !b) continue;
-      const same = a === p1 && b === p2, swap = a === p2 && b === p1;
+      const same = (a && a === p1) || (b && b === p2), swap = (a && a === p2) || (b && b === p1);
       if (!same && !swap) continue;
       m.no = row.no;
+      if (row.ses) m.ses = row.ses;
       if (m.x !== undefined && row.sets.length) m.sets = swap ? row.sets.map(([x, y]) => [y, x]) : row.sets;
     }
   }
