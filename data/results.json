@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:40:11.335Z",
+ "updated": "2026-12-20T22:23:41.958Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -259,11 +259,29 @@
   "1-0": {
    "a": "Luke Littler",
    "b": "Adam Sevada",
+   "x": 3,
+   "y": 0,
+   "aa": 96.09,
+   "ab": 87.84,
    "no": 71,
    "ses": [
     "2026-12-20",
     "e",
     3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "1-1": {
@@ -359,6 +377,7 @@
    ]
   },
   "2-0": {
+   "a": "Luke Littler",
    "b": "Scott Williams"
   },
   "2-1": {
