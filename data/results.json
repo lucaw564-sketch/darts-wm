@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:32:49.090Z",
+ "updated": "2026-12-20T15:22:19.465Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -281,6 +281,8 @@
    "b": "Ian White",
    "x": 3,
    "y": 1,
+   "aa": 88.08,
+   "ab": 88.76,
    "no": 65,
    "ses": [
     "2026-12-20",
@@ -1157,6 +1159,10 @@
   "1-13": {
    "a": "Andrew Gilding",
    "b": "Haruki Muramatsu",
+   "x": 3,
+   "y": 1,
+   "aa": 92.6,
+   "ab": 90.11,
    "no": 66,
    "ses": [
     "2026-12-20",
@@ -1183,6 +1189,9 @@
     "a",
     2
    ]
+  },
+  "2-6": {
+   "b": "Andrew Gilding"
   },
   "0-32": {
    "a": "Gian van Veen",
