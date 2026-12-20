@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:22:19.465Z",
+ "updated": "2026-12-20T16:02:11.423Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -576,6 +576,10 @@
   "1-5": {
    "a": "Jack Drayton",
    "b": "Jeffrey de Graaf",
+   "x": 3,
+   "y": 2,
+   "aa": 99.12,
+   "ab": 91.79,
    "no": 67,
    "ses": [
     "2026-12-20",
@@ -602,6 +606,9 @@
     "a",
     4
    ]
+  },
+  "2-2": {
+   "b": "Jack Drayton"
   },
   "0-16": {
    "a": "Luke Humphries",
