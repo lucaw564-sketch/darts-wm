@@ -250,7 +250,7 @@ a{color:var(--redt)}
 <details>
  <summary>So kommen die Ergebnisse in die App</summary>
  <p class="note">Die App liest die Wikipedia-Seite zur WM direkt, beim Öffnen und danach alle 2 Minuten. Dort tragen Fans Ergebnisse und Averages meist wenige Minuten nach Spielende ein. Klappt das nicht, nimmt sie den Stand, den ein kleines Programm regelmäßig auf dieser Website speichert. Übernommen werden nur gültige Endstände: Der Sieger braucht genau die nötige Satzzahl. Ohne Internet zeigt die App den zuletzt geladenen Stand.</p>
- <p class="note">Quelle der Ergebnisse: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia</a>. Spielplan nach <a href="https://www.sportschau.de/darts/der-spielplan-der-darts-wm,spielplan-darts-wm-100.html">Sportschau</a> und <a href="https://www.wettfreunde.net/sportwetten-news/darts-wm-2027-spielplan-sessions-uhrzeiten/">wettfreunde.net</a>. Zeiten in deutscher Zeit; angegeben ist der Beginn der Session, die Spiele laufen danach nacheinander.</p>
+ <p class="note">Quelle der Ergebnisse: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia</a>. Spielplan nach der <a href="https://www.pdc.tv/tournaments/paddy-power-world-darts-championship">PDC</a>. Zeiten in deutscher Zeit. Fest ist nur der Beginn der Session; die Spiele laufen danach nacheinander, die „ca.“-Zeiten sind geschätzt.</p>
 </details>
 </main>
 <dialog id="dlg" aria-labelledby="dh"><div id="dc"></div></dialog>
@@ -320,25 +320,34 @@ const nextOf=p=>ALL.find(m=>!played(m)&&(pa(m)===p||pb(m)===p));
 const last=n=>n.split(' ').slice(-1)[0];
 
 // Sessions (deutsche Zeit)
+// Jede Session hat feste Plätze (rs = Runde je Platz). Welches Spiel auf welchem Platz läuft, steht im
+// offiziellen Spielplan der PDC und kommt mit den Ergebnissen aus Wikipedia (Feld ses: Tag, a/e, Reihenfolge).
 const S=[];
-function ses(key,list){const s={key,d:key.slice(0,10),t:key.slice(10),list};const[y,mo,da]=s.d.split('-').map(Number),[h,mi]=s.t.split(':').map(Number);s.at=new Date(Date.UTC(y,mo-1,da,h-1,mi));S.push(s);list.forEach((m,k)=>{m.ses=s;m.ord=k+1})}
+function ses(key,rs,list=[]){const s={key,d:key.slice(0,10),t:key.slice(10),rs,get list(){return ALL.filter(m=>m.ses===this).sort((a,b)=>a.ord-b.ord)}};s.sl=+s.t.slice(0,2)<17?'a':'e';const[y,mo,da]=s.d.split('-').map(Number),[h,mi]=s.t.split(':').map(Number);s.at=new Date(Date.UTC(y,mo-1,da,h-1,mi));S.push(s);list.forEach((m,k)=>{m.ses=s;m.ord=k+1})}
 const byNo=[...M[0]].sort((a,b)=>a.no-b.no);
-['2026-12-1120:00','2026-12-1213:30','2026-12-1220:00','2026-12-1313:30','2026-12-1320:00','2026-12-1420:00','2026-12-1513:30','2026-12-1520:00','2026-12-1613:30','2026-12-1620:00','2026-12-1713:30','2026-12-1720:00','2026-12-1813:30','2026-12-1820:00','2026-12-1913:30','2026-12-1920:00'].forEach((k,j)=>ses(k,byNo.slice(j*4,j*4+4)));
-['2026-12-2013:30','2026-12-2020:00','2026-12-2113:30','2026-12-2120:00','2026-12-2213:30','2026-12-2220:00','2026-12-2313:30','2026-12-2320:00'].forEach((k,j)=>ses(k,M[1].slice(j*4,j*4+4)));
-const R3=M[2],R4=M[3];
-ses('2026-12-2713:30',R3.slice(0,3));ses('2026-12-2720:00',R3.slice(3,6));ses('2026-12-2813:30',R3.slice(6,9));ses('2026-12-2820:00',R3.slice(9,12));
-ses('2026-12-2913:30',R3.slice(12,15));ses('2026-12-2920:00',[R3[15],R4[0],R4[1]]);ses('2026-12-3013:30',R4.slice(2,5));ses('2026-12-3020:00',R4.slice(5,8));
-ses('2027-01-0113:30',M[4].slice(0,2));ses('2027-01-0120:00',M[4].slice(2,4));ses('2027-01-0220:30',M[5]);ses('2027-01-0321:00',M[6]);
+['2026-12-1120:00','2026-12-1213:30','2026-12-1220:00','2026-12-1313:30','2026-12-1320:00','2026-12-1420:00','2026-12-1513:30','2026-12-1520:00','2026-12-1613:30','2026-12-1620:00','2026-12-1713:30','2026-12-1720:00','2026-12-1813:30','2026-12-1820:00','2026-12-1913:30','2026-12-1920:00'].forEach((k,j)=>ses(k,[0,0,0,0],byNo.slice(j*4,j*4+4)));
+// 2. Runde: offizielle Reihenfolge (Spiele 65 bis 96), Zahlen = Platz im Turnierbaum
+const R2O=[2,13,5,1,3,4,0,11,9,15,10,7,14,12,8,6,17,21,18,22,23,19,16,20,25,29,24,27,30,26,28,31].map((i,k)=>{M[1][i].no=65+k;return M[1][i]});
+['2026-12-2013:30','2026-12-2020:00','2026-12-2113:30','2026-12-2120:00','2026-12-2213:30','2026-12-2220:00','2026-12-2313:30','2026-12-2320:00'].forEach((k,j)=>ses(k,[1,1,1,1],R2O.slice(j*4,j*4+4)));
+['2026-12-2713:30','2026-12-2720:00','2026-12-2813:30','2026-12-2820:00','2026-12-2913:30'].forEach(k=>ses(k,[2,2,2]));
+ses('2026-12-2920:00',[2,3,3]);ses('2026-12-3013:30',[3,3,3]);ses('2026-12-3020:00',[3,3,3]);
+ses('2027-01-0113:30',[4,4]);ses('2027-01-0120:00',[4,4]);ses('2027-01-0220:30',[5,5]);ses('2027-01-0321:00',[6],M[6]);
+// Solange die Ansetzung fehlt, nur den Zeitraum nennen statt eine Uhrzeit zu raten
+const WHEN=['','','27.–29.12.','29.–30.12.','Fr., 1.1.','Sa., 2.1., ab 20:30 Uhr','So., 3.1.'];
+const RSTART=['2026-12-11','2026-12-20','2026-12-27','2026-12-29','2027-01-01','2027-01-02','2027-01-03'].map(d=>+new Date(d+'T12:00:00Z'));
+const at=m=>m.ses?+m.ses.at:RSTART[m.r];
 
 const TZ={timeZone:'Europe/Berlin'};
 const fmtDay=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',...TZ});
 const bDate=d=>d.toLocaleDateString('sv-SE',TZ);
 const isLive=s=>{const n=new Date();return n>=s.at&&n-s.at<5*36e5&&s.list.some(m=>!played(m))};
-const sname=s=>(+s.t.slice(0,2)<17?'Nachmittag':'Abend');
+const sname=s=>s.sl==='a'?'Nachmittag':'Abend';
 // Ungefähre Anfangszeit: erstes Spiel 15 Min. nach Sessionbeginn, danach typische Spieldauer je Runde
 const DUR=[60,60,75,75,100,110,120];
-const est=m=>{if(!m.ses)return null;let t=+m.ses.at+15*6e4;for(const x of m.ses.list){if(x===m)break;t+=DUR[x.r]*6e4}return new Date(t)};
+const est=m=>{if(!m.ses)return null;let t=+m.ses.at+15*6e4;for(let k=0;k<m.ord-1;k++)t+=DUR[m.ses.rs[k]??m.r]*6e4;return new Date(t)};
 const hm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',...TZ});
+const whenTxt=(m,f)=>m.ses?f(m.ses.at)+', ca. '+hm(est(m))+' Uhr':WHEN[m.r];
+const isNow=m=>!!m.ses&&isLive(m.ses)&&m.ses.list.find(x=>!played(x))===m;
 
 // Favoriten
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('dwm27-fav')||'[]'))}catch(e){}
@@ -359,16 +368,19 @@ function sb(m,opt={}){
  const a=pa(m),b=pb(m),d=played(m),isF=[a,b].some(p=>p&&fav.has(p.n));
  let tag;
  if(d)tag='Endstand';
- else if(m.ses&&isLive(m.ses)&&m.ses.list.find(x=>!played(x))===m)tag='<span class="live-tag">Jetzt dran</span>';
+ else if(isNow(m))tag='<span class="live-tag">Jetzt dran</span>';
+ else if(m.ses&&new Date()-m.ses.at>=5*36e5)tag='Ergebnis folgt';
+ else if(m.ses&&est(m)<new Date())tag='Gleich im Anschluss';
  else if(m.ses)tag=(opt.day?'':fmtShort(m.ses.at)+', ')+'ca. '+hm(est(m))+' Uhr';
+ else tag=WHEN[m.r];
  const score=d?`<div class="score"><span class="${m.x>m.y?'w':''}">${m.x}</span>:<span class="${m.y>m.x?'w':''}">${m.y}</span></div>`:`<div class="score open">vs</div>`;
- return `<div class="sb${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" aria-label="Details: ${esc(a?a.n:'offen')} gegen ${esc(b?b.n:'offen')}">${side(a,m,0)}<div class="mid">${score}<div class="tag">${tag||''}</div></div>${side(b,m,1)}</div>`+(opt.meta?`<div class="meta">${RN[m.r]} · Best of ${BO[m.r]} Sätze${m.ses?' · '+fmtDay(m.ses.at)+(d?'':', ca. '+hm(est(m))+' Uhr'):''} · Antippen für Details</div>`:'');
+ return `<div class="sb${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" aria-label="Details: ${esc(a?a.n:'offen')} gegen ${esc(b?b.n:'offen')}">${side(a,m,0)}<div class="mid">${score}<div class="tag">${tag||''}</div></div>${side(b,m,1)}</div>`+(opt.meta?`<div class="meta">${RN[m.r]} · Best of ${BO[m.r]} Sätze${' · '+(d&&m.ses?fmtDay(m.ses.at):whenTxt(m,fmtDay))} · Antippen für Details</div>`:'');
 }
 const fmtShort=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric',...TZ});
 
 // Kopf: Rundenleiste
 function vTop(){
- const cur=ALL.filter(m=>!played(m)).sort((a,b)=>a.ses.at-b.ses.at)[0];
+ const cur=ALL.find(m=>!played(m));
  $('tl').innerHTML=M.map((l,r)=>{const p=l.filter(played).length/l.length*100;return `<div class="${cur&&cur.r===r?'now':''}"><b>${RS[r]}</b><span>${RD[r]}</span><i><u style="width:${p}%"></u></i></div>`}).join('');
 }
 
@@ -380,23 +392,23 @@ function vDays(){
  const t=bDate(new Date());day=day||pickDay();
  // Featured
  const live=S.find(isLive);
- const open=ALL.filter(m=>!played(m)&&m.ses&&pa(m)&&pb(m)).sort((a,b)=>a.ses.at-b.ses.at||a.ord-b.ord);
+ const open=ALL.filter(m=>!played(m)&&pa(m)&&pb(m)&&!(m.ses&&new Date()-m.ses.at>=5*36e5)).sort((a,b)=>at(a)-at(b)||(a.ord||0)-(b.ord||0));
  const fm=live?live.list.find(m=>!played(m)):open[0];
  $('flbl').textContent=live?'Jetzt am Board':'Als Nächstes';
  $('feat').innerHTML=fm?sb(fm,{meta:1})+(open.filter(m=>m!==fm).slice(0,3).length?`<div class="mini" style="margin-top:10px">${open.filter(m=>m!==fm).slice(0,3).map(m=>sb(m)).join('')}</div>`:''):'<p class="empty">Keine offenen Spiele.</p>';
- const rec=ALL.filter(played).sort((a,b)=>b.ses.at-a.ses.at||b.ord-a.ord).slice(0,5);
+ const rec=ALL.filter(played).sort((a,b)=>at(b)-at(a)||(b.ord||0)-(a.ord||0)).slice(0,5);
  $('recent').innerHTML=rec.map(m=>sb(m)).join('');
  // Tagesleiste
- $('days').innerHTML=DAYS.map(d=>{const dt=S.find(s=>s.d===d).at;const r=Math.min(...S.filter(s=>s.d===d).flatMap(s=>s.list.map(m=>m.r)));
+ $('days').innerHTML=DAYS.map(d=>{const dt=S.find(s=>s.d===d).at;const r=Math.min(...S.filter(s=>s.d===d).flatMap(s=>s.rs));
   return `<button type="button" data-day="${d}" aria-pressed="${d===day}" class="${d===t?'td':''}"><small>${dt.toLocaleDateString('de-DE',{weekday:'short',...TZ})}</small><b>${+d.slice(8)}.${+d.slice(5,7)}.</b><small>${RS[r]}</small></button>`}).join('');
  const F1=[['alle','Alle Spiele'],['ger','Deutsche'],['fav','Favoriten']];
  $('f1').innerHTML=F1.map(([k,l])=>`<button class="chip" data-f1="${k}" aria-pressed="${f1===k}">${l}</button>`).join('');
  const ss=S.filter(s=>s.d===day);
- const rounds=[...new Set(ss.flatMap(s=>s.list.map(m=>RN[m.r])))].join(' und ');
+ const rounds=[...new Set(ss.flatMap(s=>s.rs.map(r=>RN[r])))].join(' und ');
  $('dtitle').textContent=(day===t?'Heute, ':'')+fmtDay(ss[0].at)+' · '+rounds;
  const has=(m,fn)=>[pa(m),pb(m)].some(p=>p&&fn(p));
  const flt=m=>f1==='alle'||(f1==='ger'&&has(m,p=>p.c==='GER'))||(f1==='fav'&&has(m,p=>fav.has(p.n)));
- const html=ss.map(s=>{const l=s.list.filter(flt);if(!l.length)return'';return `<div class="card"><div class="shead"><h3>${sname(s)} · ab ${s.t} Uhr${isLive(s)?' <span class="live-tag" style="font-size:15px">· Live</span>':''}</h3><small>${s.list.filter(played).length} von ${s.list.length} gespielt</small></div>${l.map(m=>sb(m,{day:1})).join('')}</div>`}).join('');
+ const html=ss.map(s=>{const all=s.list,l=all.filter(flt),miss=f1==='alle'?s.rs.length-all.length:0;if(!l.length&&!miss)return'';return `<div class="card"><div class="shead"><h3>${sname(s)} · ab ${s.t} Uhr${isLive(s)?' <span class="live-tag" style="font-size:15px">· Live</span>':''}</h3><small>${all.filter(played).length} von ${s.rs.length} gespielt</small></div>${l.map(m=>sb(m,{day:1})).join('')}${miss>0?`<p class="empty">${all.length?'Noch ':''}${miss} ${miss>1?'Spiele':'Spiel'} (${[...new Set(s.rs.slice(-miss).map(r=>RN[r]))].join(' und ')}). Wer hier spielt, gibt die PDC nach der Runde davor bekannt.</p>`:''}</div>`}).join('');
  $('sess').innerHTML=html||`<p class="empty">${f1==='fav'?'An diesem Tag spielt keiner deiner Favoriten. Favoriten markierst du mit dem Stern.':'An diesem Tag spielt kein deutscher Spieler.'}</p>`;
  const sel=$('days').querySelector('[aria-pressed=true]');if(sel&&!vDays.scrolled){vDays.scrolled=1;$('days').scrollLeft=sel.offsetLeft-$('days').offsetLeft-8}
 }
@@ -405,7 +417,7 @@ function vDays(){
 let qd=0;try{qd=+(localStorage.getItem('dwm27-q')||0)}catch(e){}
 function bm(m){const a=pa(m),b=pb(m),w=win(m),d=played(m),isF=[a,b].some(p=>p&&fav.has(p.n));
  const one=(p,sc,f)=>p?`<div class="${d?(w===p?'w':'l'):''}"><span class="${p.c==='GER'?'ger':''}">${p.s?'<small>'+p.s+'</small> ':''}${esc(p.n)}</span><b>${sc??''}</b></div>`:`<div><span class="o">${esc(cand(f))}</span></div>`;
- return `<div class="bm${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" title="${m.ses?esc(fmtDay(m.ses.at)+', ca. '+hm(est(m))+' Uhr'):''}">${one(a,m.x,m.fa)}${one(b,m.y,m.fb)}${!d&&m.ses?`<small class="bt">${esc(fmtShort(m.ses.at))}, ca. ${hm(est(m))}</small>`:''}</div>`}
+ return `<div class="bm${isF?' fav':''}" data-m="${m.id}" role="button" tabindex="0" title="${esc(whenTxt(m,fmtDay))}">${one(a,m.x,m.fa)}${one(b,m.y,m.fb)}${d?'':`<small class="bt">${esc(whenTxt(m,fmtShort).replace(/ Uhr$/,''))}</small>`}</div>`}
 function vBaum(){
  const names=['Viertel 1 · Littler','Viertel 2 · Humphries','Viertel 3 · van Veen','Viertel 4 · Price'];
  $('qsel').innerHTML=names.map((n,k)=>`<button class="chip" data-q="${k}" aria-pressed="${qd===k}">${n}</button>`).join('');
@@ -428,7 +440,7 @@ function vStat(){
  $('ups').innerHTML=seedsOut.length?seedsOut.map(({l,w,m})=>`<div class="li"><span><b>${esc(w.n)}</b> schlägt ${esc(l.n)} (${l.s})</span><b style="color:var(--redt)">${Math.max(m.x,m.y)}:${Math.min(m.x,m.y)}</b><small>${RN[m.r]}</small></div>`).join(''):'<p class="empty">Noch keine Überraschungen.</p>';
  const g=Object.values(P).filter(p=>p.c==='GER');
  $('ger').innerHTML=g.map(p=>{const o=out(p),nx=nextOf(p),wins=ALL.filter(m=>win(m)===p).length;const lm=o&&ALL.find(m=>lose(m)===p);
-  return `<div class="li"><span class="ger"><b>${esc(p.n)}</b>${p.s?' ('+p.s+')':''}</span>${o?'<span class="st out">ausgeschieden</span>':wins?'<span class="st in">weiter</span>':'<span class="st op">spielt noch</span>'}<small>${o?'Aus in '+RN[lm.r]+' gegen '+esc(win(lm).n):nx&&nx.ses?RN[nx.r]+': '+fmtDay(nx.ses.at)+', ab '+nx.ses.t+' Uhr':''}</small></div>`}).join('');
+  return `<div class="li"><span class="ger"><b>${esc(p.n)}</b>${p.s?' ('+p.s+')':''}</span>${o?'<span class="st out">ausgeschieden</span>':wins?'<span class="st in">weiter</span>':'<span class="st op">spielt noch</span>'}<small>${o?'Aus in '+RN[lm.r]+' gegen '+esc(win(lm).n):nx?RN[nx.r]+': '+whenTxt(nx,fmtDay):''}</small></div>`}).join('');
  bars('prog',M.map((l,r)=>[RN[r],l.filter(played).length/l.length,l.filter(played).length+'/'+l.length]),1,'g');
  const nat={};Object.values(P).forEach(p=>{if(!out(p)&&p.c)nat[p.c]=(nat[p.c]||0)+1});
  const nl=Object.entries(nat).sort((a,b)=>b[1]-a[1]).slice(0,10);bars('nat',nl,nl[0][1]);
@@ -446,7 +458,7 @@ function vSpieler(){
  const card=p=>{const o=out(p),nx=nextOf(p),lm=o&&ALL.find(m=>lose(m)===p),wins=ALL.filter(m=>win(m)===p).length;
   const opp=nx&&(pa(nx)===p?pb(nx):pa(nx));const fv=fav.has(p.n);
   const avs=ALL.filter(m=>played(m)&&(pa(m)===p?m.aa:pb(m)===p?m.ab:0)).map(m=>pa(m)===p?m.aa:m.ab);
-  const info=o?`Aus in ${RN[lm.r]} gegen ${esc(win(lm).n)} (${Math.min(lm.x,lm.y)}:${Math.max(lm.x,lm.y)})`:nx?`${RN[nx.r]}${opp?' gegen '+esc(opp.n):''}${nx.ses?' · '+fmtShort(nx.ses.at)+', ab '+nx.ses.t:''}`:'';
+  const info=o?`Aus in ${RN[lm.r]} gegen ${esc(win(lm).n)} (${Math.min(lm.x,lm.y)}:${Math.max(lm.x,lm.y)})`:nx?`${RN[nx.r]}${opp?' gegen '+esc(opp.n):''}${' · '+whenTxt(nx,fmtShort)}`:'';
   return `<div class="pc${fv?' fav':''}"><button class="star" data-f="${esc(p.n)}" aria-pressed="${fv}" aria-label="${esc(p.n)} als Favorit">${fv?'★':'☆'}</button><span><b class="${p.c==='GER'?'ger':''}">${esc(p.n)}</b> ${p.c?`<span class="cc">${esc(p.c)}</span>`:''}</span>${o?'<span class="st out">raus</span>':wins?`<span class="st in">${wins} ${wins>1?'Siege':'Sieg'}</span>`:'<span class="st op">offen</span>'}<div class="info">${info}${avs.length?` · Ø ${num(avs.reduce((a,b)=>a+b)/avs.length)}`:''}</div></div>`};
  const seeded=list.filter(p=>p.s),rest=list.filter(p=>!p.s);
  $('pl').innerHTML=list.length?(seeded.length?`<div class="grp">Gesetzte Spieler</div><div class="plist">${seeded.map(card).join('')}</div>`:'')+(rest.length?`<div class="grp">Ungesetzte Spieler</div><div class="plist">${rest.map(card).join('')}</div>`:''):'<p class="empty">Keine Spieler gefunden.</p>';
@@ -477,7 +489,7 @@ const wiki=n=>'https://en.wikipedia.org/wiki/Special:Search?search='+encodeURICo
 function openM(id){
  const m=BYID[id];if(!m)return;
  const a=pa(m),b=pb(m),d=played(m),dl=$('dlg');
- const when=m.ses?fmtDay(m.ses.at)+(d?'':', ca. '+hm(est(m))+' Uhr'):'';
+ const when=d&&m.ses?fmtDay(m.ses.at):whenTxt(m,fmtDay);
  let h=`<div class="dtop"><div><h2 id="dh">${RN[m.r]}</h2><p>${esc(when)} · Best of ${BO[m.r]} Sätze${m.no?' · Spiel '+m.no:''}</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div class="big">${sb(m)}</div>`;
  if(d){
   if(m.sets&&m.sets.length){let sa=0,sb2=0;h+=`<div><h3>Satzverlauf (Legs je Satz)</h3><div class="sets">${m.sets.map(([x,y],i)=>{x>y?sa++:sb2++;const tot=(x+y)||1;return `<div class="set"><span>Satz ${i+1}</span><b class="${x>y?'w':''}">${x}</b><span class="duo"><i class="l" style="width:${x/tot*100}%"></i><i class="r" style="width:${y/tot*100}%"></i></span><b class="${y>x?'w':''}">${y}</b></div>`}).join('')}</div><p class="note">${m.sets.some(([x,y])=>Math.max(x,y)>3)?'Satz mit mehr als 3 Legs: im Entscheidungssatz ging es in den Tie-Break. ':''}Legs gesamt: ${m.sets.reduce((s,[x])=>s+x,0)} : ${m.sets.reduce((s,[,y])=>s+y,0)}</p></div>`}
@@ -536,7 +548,9 @@ function applyData(j){
  for(const[id,d]of Object.entries(ms)){const m=BYID[id];if(!m||!d)continue;
   if(m.r===0){if(d.fa&&P[d.a]&&/^[A-Z]{3}$/.test(d.fa))P[d.a].c=d.fa;if(d.fb&&P[d.b]&&/^[A-Z]{3}$/.test(d.fb))P[d.b].c=d.fb}
   if(okScore(m,d.x,d.y)){if(m.x!==d.x||m.y!==d.y)n++;m.x=d.x;m.y=d.y;m.aa=okAvg(d.aa)??m.aa;m.ab=okAvg(d.ab)??m.ab;if(Array.isArray(d.sets))m.sets=d.sets.filter(z=>Array.isArray(z)&&z.length===2).map(z=>[+z[0]|0,+z[1]|0]).slice(0,13);if(typeof d.txt==='string')m.txt=d.txt.slice(0,1200)}
-  if(Number.isInteger(d.no)&&!m.r)m.no=d.no}
+  if(Number.isInteger(d.no))m.no=d.no;
+  // Termin aus dem offiziellen Spielplan übernehmen
+  if(Array.isArray(d.ses)){const z=S.find(q=>q.d===d.ses[0]&&q.sl===d.ses[1]);if(z&&d.ses[2]>=1&&d.ses[2]<=z.rs.length&&z.rs.includes(m.r)){m.ses=z;m.ord=d.ses[2]}}}
  const hc=j.hc;if(hc&&Number.isInteger(hc.v)&&hc.v<=170&&Array.isArray(hc.by))HC={v:hc.v,by:hc.by.map(String).slice(0,4)};
  return n;
 }
@@ -584,7 +598,7 @@ async function load(manual){
 }
 ubtn.addEventListener('click',()=>load(true));
 load(false);
-setInterval(()=>{if(!document.hidden)load(false)},2*6e4);
+setInterval(()=>{if(!document.hidden){redraw();load(false)}},2*6e4); // redraw: „Jetzt dran“ und Zeiten laufen mit
 // Beim Zurückkehren in die App, nach einem Funkloch und beim Wiederöffnen sofort neu laden
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
 addEventListener('online',()=>load(false));
