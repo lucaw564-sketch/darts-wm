@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T16:16:13.207Z",
+ "updated": "2026-12-21T17:14:01.188Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -717,16 +717,37 @@
   "1-7": {
    "a": "Rob Cross",
    "b": "Ricardo Pietreczko",
+   "x": 3,
+   "y": 0,
+   "aa": 98.36,
+   "ab": 88.47,
    "no": 76,
    "ses": [
     "2026-12-21",
     "a",
     4
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
    ]
   },
   "2-2": {
    "a": "Beau Greaves",
    "b": "Jack Drayton"
+  },
+  "2-3": {
+   "b": "ROb Cross"
   },
   "0-16": {
    "a": "Luke Humphries",
