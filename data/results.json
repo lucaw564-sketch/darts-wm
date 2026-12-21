@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:35:26.952Z",
+ "updated": "2026-12-21T22:21:40.715Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1006,11 +1006,29 @@
   "1-8": {
    "a": "Luke Humphries",
    "b": "Bradley Brooks",
+   "x": 3,
+   "y": 0,
+   "aa": 98.58,
+   "ab": 90.79,
    "no": 79,
    "ses": [
     "2026-12-21",
     "e",
     3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
    ]
   },
   "1-9": {
@@ -1111,6 +1129,7 @@
    "txt": "Ricky Evans missed set-winning darts in all three deciding legs of his 3–0 loss to Jermaine Wattimena, a match that saw Wattimena complain about \"a young guy screaming\" in the crowd to referee Kirk Bevins, which drew frustration from Evans."
   },
   "2-4": {
+   "a": "Luke Humphries",
    "b": "Ritchie Edhouse"
   },
   "2-5": {
@@ -1378,6 +1397,28 @@
     "2026-12-21",
     "e",
     2
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ]
    ],
    "txt": "I’ve made them proud and I’ve made myself proud in the biggest tournament of the year,\" stated Hunt afterwards."
   },
