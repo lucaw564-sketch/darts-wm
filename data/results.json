@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:38:05.113Z",
+ "updated": "2026-12-22T20:15:24.702Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2213,18 +2213,41 @@
   "1-23": {
    "a": "Dirk van Duijvenbode",
    "b": "Raymond van Barneveld",
+   "x": 1,
+   "y": 3,
+   "aa": 93.54,
+   "ab": 93.33,
    "no": 85,
    "ses": [
     "2026-12-22",
     "e",
     1
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
    ]
   },
   "2-10": {
    "b": "Niels Zonneveld"
   },
   "2-11": {
-   "a": "Stephen Bunting"
+   "a": "Stephen Bunting",
+   "b": "Raymond van Barneveld"
   },
   "0-48": {
    "a": "Gerwyn Price",
