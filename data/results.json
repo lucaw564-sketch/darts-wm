@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:11:52.671Z",
+ "updated": "2026-12-22T22:33:42.353Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1801,11 +1801,29 @@
   "1-16": {
    "a": "Gian van Veen",
    "b": "Henry Coates",
+   "x": 3,
+   "y": 0,
+   "aa": 103.64,
+   "ab": 92.78,
    "no": 87,
    "ses": [
     "2026-12-22",
     "e",
     3
+   ],
+   "sets": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "1-17": {
@@ -1906,6 +1924,7 @@
    "txt": "On facing fellow former world champion Anderson in the next round, Smith commented: \"We're two guys who want to get on with it, hit 180s and give the crowd what they want."
   },
   "2-8": {
+   "a": "Gian van Veen",
    "b": "Daryl Gurney"
   },
   "2-9": {
