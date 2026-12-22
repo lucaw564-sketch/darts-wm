@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:57:48.681Z",
+ "updated": "2026-12-22T16:47:32.283Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1847,11 +1847,33 @@
   "1-18": {
    "a": "Danny Noppert",
    "b": "Justin Hood",
+   "x": 1,
+   "y": 3,
+   "aa": 94.35,
+   "ab": 97.18,
    "no": 83,
    "ses": [
     "2026-12-22",
     "a",
     3
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
    ]
   },
   "1-19": {
@@ -1866,6 +1888,9 @@
   },
   "2-8": {
    "b": "Daryl Gurney"
+  },
+  "2-9": {
+   "a": "Justin Hood"
   },
   "0-40": {
    "a": "Ross Smith",
