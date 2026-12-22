@@ -68,6 +68,14 @@ begin
                  when m->'ses'->>1 = 'a' then '13:30' when m->'ses'->>1 = 'e' then '20:00' end;
     s := case when tag ~ '^\d{4}-\d\d-\d\d$' and zeit is not null
               then (tag || ' ' || zeit)::timestamp at time zone 'Europe/Berlin' end;
+    -- Sobald die Paarung feststeht, ist das Spiel offen. Ohne genaue Ansetzung gilt als Tippschluss
+    -- der früheste mögliche Beginn der Runde; kommt die Ansetzung später, rückt der Schluss nach hinten.
+    -- Fehlt die Ansetzung nur vorübergehend, bleibt der schon bekannte Schluss stehen.
+    if s is null then
+      select t.schluss into s from tipp.spiel t where t.id = k;
+      s := coalesce(s, (case r when 2 then '2026-12-27 13:30' when 3 then '2026-12-29 20:00'
+                               when 4 then '2027-01-01 13:30' end)::timestamp at time zone 'Europe/Berlin');
+    end if;
     -- Ein Spiel mit Ergebnis ist in jedem Fall geschlossen
     if m ? 'x' then s := least(coalesce(s, now()), now()); end if;
     insert into tipp.spiel as t (id, a, b, schluss) values (k, left(m->>'a', 60), left(m->>'b', 60), s)
@@ -198,7 +206,13 @@ language sql stable security definer set search_path = '' as $$
       from tipp.benutzer u left join (
         select t.benutzer, jsonb_object_agg(t.spiel, jsonb_build_array(t.x, t.y)) as j
         from tipp.tipp t join tipp.spiel s on s.id = t.spiel
-        where s.schluss <= now() group by t.benutzer) t on t.benutzer = u.id), '{}'))
+        where s.schluss <= now() group by t.benutzer) t on t.benutzer = u.id), '{}'),
+    -- Wer hat welche offenen Spiele schon getippt (ohne das Ergebnis zu verraten)
+    'getippt', coalesce((select jsonb_object_agg(u.name, g.ids)
+      from tipp.benutzer u join (
+        select t.benutzer, jsonb_agg(t.spiel order by t.spiel) as ids
+        from tipp.tipp t join tipp.spiel s on s.id = t.spiel
+        where s.schluss > now() group by t.benutzer) g on g.benutzer = u.id), '{}'))
 $$;
 
 -- ---------- Rechte: von außen nur die sechs Funktionen ----------
