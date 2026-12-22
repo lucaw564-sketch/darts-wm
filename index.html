@@ -216,7 +216,9 @@ dialog::backdrop{background:rgba(10,6,7,.6)}
 .ttab th:nth-child(2),.ttab td:nth-child(2){text-align:start;width:100%}
 .ttab td:last-child{font:700 22px "Barlow Condensed",sans-serif;color:var(--redt)}
 .ttab .me td{background:var(--favbg)}
-.ttab button{background:none;border:0;padding:0;min-height:44px;width:100%;text-align:start;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.ttab button{background:none;border:0;padding:4px 0;min-height:44px;width:100%;text-align:start;font-weight:600;cursor:pointer;overflow-wrap:anywhere;display:grid;align-content:center}
+.ttab .tg{font-size:13px;font-weight:500;color:var(--mute)}
+.ttab .tg.voll{color:var(--grn);font-weight:600}
 @media(max-width:560px){nav .wrap{padding:0 4px;gap:0;justify-content:space-between}nav a{padding:0 6px;font-size:14px}.trow{grid-template-columns:minmax(0,1fr)}}
 a{color:var(--redt)}
 @media(max-width:560px){.top{grid-template-columns:minmax(0,1fr)}#board{display:none}.tl span{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em}.score{font-size:24px}.mid{min-width:52px}}
@@ -251,7 +253,7 @@ a{color:var(--redt)}
 </section>
 
 <section id="v-tippspiel" hidden>
- <h2>Tippspiel ab dem Sechzehntelfinale</h2>
+ <h2>Tippspiel ab der 3. Runde</h2>
  <div class="tgrid">
   <div class="tcol">
    <div class="card" id="tk"></div>
@@ -261,7 +263,7 @@ a{color:var(--redt)}
    <div class="card"><h3>Tabelle</h3><div id="ttab"></div></div>
    <div class="card"><h3>So funktioniert es</h3>
     <p>Genaues Ergebnis: <b>3 Punkte</b>. Nur der Sieger richtig: <b>1 Punkt</b>. Bei gleichen Punkten zählt, wer mehr genaue Ergebnisse hat.</p>
-    <p>Tippen und ändern kannst du, bis die Session beginnt, also meist 13:30 oder 20:00 Uhr. Erst danach sehen alle deinen Tipp. Einsteigen geht jederzeit, verpasste Spiele zählen 0 Punkte.</p>
+    <p>Tippen kannst du, sobald die Paarung feststeht. Ändern geht, bis die Session beginnt, also meist 13:30 oder 20:00 Uhr. Steht die Uhrzeit noch nicht fest, endet das Tippen spätestens zum Beginn der Runde. Erst danach sehen alle deinen Tipp. Einsteigen geht jederzeit, verpasste Spiele zählen 0 Punkte.</p>
     <p class="note">Nur zum Spaß, ohne Einsatz und ohne Gewinne. Gespeichert werden dein Benutzername, dein Passwort (verschlüsselt) und deine Tipps. Name und Punkte sehen alle in der Tabelle, nimm also am besten einen Spitznamen. Mit „Konto löschen“ ist alles wieder weg.</p></div>
   </div>
  </div>
@@ -624,15 +626,15 @@ function vTipp(){
  let h=err;
  if(!ts)h+=tErr?'':'<p class="empty">Wird geladen …</p>';
  else{
-  if(!g.length)h+='<p>Los geht es am 27. Dezember mit dem Sechzehntelfinale. Die Spiele erscheinen hier, sobald die Paarungen feststehen. Deinen Benutzer kannst du jetzt schon erstellen.</p>';
+  if(!g.length)h+='<p>Getippt wird ab der 3. Runde (Sechzehntelfinale). Jedes Spiel erscheint hier, sobald die Paarung feststeht, und du kannst sofort tippen. Deinen Benutzer kannst du jetzt schon erstellen.</p>';
   if(open.length&&!tu)h+=`<p>${open.length} ${open.length===1?'Spiel ist':'Spiele sind'} zum Tippen offen. Erstelle einen Benutzer oder melde dich an, dann geht es los.</p>`;
   if(tu&&open.length){
    h+=`<p class="note">Tippe auf das Ergebnis, das du erwartest. Es wird sofort gespeichert. ${open.filter(m=>me[m.id]).length} von ${open.length} getippt.</p>`;
    h+=open.map(m=>{const need=(BO[m.r]+1)/2,t=me[m.id],ms=tMsg[m.id];
     const row=k=>`<div class="trow"><span>${esc((k?pb(m):pa(m)).n)} gewinnt</span><span class="tch">${Array.from({length:need},(_,l)=>{const x=k?l:need,y=k?need:l;return `<button type="button" data-tip="${m.id},${x},${y}" aria-pressed="${!!t&&t[0]===x&&t[1]===y}" aria-label="Tipp ${esc(pa(m).n)} ${x}, ${esc(pb(m).n)} ${y}">${x}:${y}</button>`}).join('')}</span></div>`;
-    return `<div class="tm"><div class="tmh"><span>${tRN(m.r)} · bis ${esc(fmtShort(tEnd(m)))}, ${hm(tEnd(m))} Uhr</span>${t&&!ms?'<b>Getippt ✓</b>':''}</div>${row(0)}${row(1)}${ms?`<p class="${ms.e?'err':'note'}" role="status">${esc(ms.t)}</p>`:''}</div>`}).join('');
+    return `<div class="tm"><div class="tmh"><span>${tRN(m.r)} · ${m.ses||m.r>4?'bis':'spätestens bis'} ${esc(fmtShort(tEnd(m)))}, ${hm(tEnd(m))} Uhr</span>${t&&!ms?'<b>Getippt ✓</b>':''}</div>${row(0)}${row(1)}${ms?`<p class="${ms.e?'err':'note'}" role="status">${esc(ms.t)}</p>`:''}</div>`}).join('');
   }
-  if(wait.length)h+=`<h3 style="margin-top:14px">Noch ohne Termin</h3><p class="note">Tippen geht, sobald die PDC das Spiel angesetzt hat.</p>`+wait.map(m=>`<div class="tm"><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br><span class="note">${tRN(m.r)}</span></div>`).join('');
+  if(wait.length)h+=`<h3 style="margin-top:14px">Gleich zum Tippen frei</h3><p class="note">Diese Paarungen stehen gerade erst fest. Zum Tippen frei sind sie meist innerhalb einer Stunde.</p>`+wait.map(m=>`<div class="tm"><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br><span class="note">${tRN(m.r)}</span></div>`).join('');
   if(tu&&done.length)h+=`<h3 style="margin-top:14px">Abgeschlossen</h3>`+done.map(m=>tLine(m,me[m.id])).join('');
   if(tu&&g.length&&!open.length&&!wait.length)h='<p class="note">Gerade ist kein Spiel zum Tippen offen. Das nächste erscheint, sobald die Paarung feststeht.</p>'+h;
  }
@@ -644,11 +646,14 @@ function vTipp(){
  const R=Object.entries(ts.alle).map(([n,t])=>{let p=0,e=0,s=0;for(const[id,v]of Object.entries(t)){const q=BYID[id]?tPts(v,BYID[id]):null;if(q===3)e++;else if(q===1)s++;p+=q||0}return {n,p,e,s}}).sort((a,b)=>b.p-a.p||b.e-a.e||a.n.localeCompare(b.n,'de'));
  R.forEach((r,i)=>{const v=R[i-1];r.k=v&&v.p===r.p&&v.e===r.e?v.k:i+1});
  const ich=tu&&R.find(r=>r.n===tu.name);if($('trang'))$('trang').textContent=ich?`Du bist auf Platz ${ich.k} von ${R.length} mit ${ich.p} ${ich.p===1?'Punkt':'Punkten'}.`:'Du bist dabei.';
- $('ttab').innerHTML=R.length?`<table class="ttab"><thead><tr><th>Platz</th><th>Name</th><th>Genau</th><th>Sieger</th><th>Punkte</th></tr></thead><tbody>${R.map(r=>`<tr class="${tu&&r.n===tu.name?'me':''}"><td>${r.k}.</td><td><button type="button" data-tn="${esc(r.n)}" aria-label="Tipps von ${esc(r.n)} ansehen">${esc(r.n)}</button></td><td>${r.e}</td><td>${r.s}</td><td>${r.p}</td></tr>`).join('')}</tbody></table><p class="note">Tippe auf einen Namen, um die Tipps der schon begonnenen Spiele zu sehen.</p>`:'<p class="empty">Noch macht niemand mit. Sei der Erste!</p>';
+  const oI=tGames().filter(tOpen).map(m=>m.id),oN=oI.length,gt=ts.getippt||{},tc=n=>(gt[n]||[]).filter(id=>oI.includes(id)).length;
+ const tg=n=>{if(!oN||!ts.getippt)return'';const c=tc(n);return `<span class="tg${c===oN?' voll':''}">${c===oN?'✓ alle '+oN+' getippt':c?c+' von '+oN+' getippt':'noch nicht getippt'}</span>`},tgL=n=>!oN||!ts.getippt?'':', '+tc(n)+' von '+oN+' offenen Spielen getippt';
+$('ttab').innerHTML=R.length?`<table class="ttab"><thead><tr><th>Platz</th><th>Name</th><th>Genau</th><th>Sieger</th><th>Punkte</th></tr></thead><tbody>${R.map(r=>`<tr class="${tu&&r.n===tu.name?'me':''}"><td>${r.k}.</td><td><button type="button" data-tn="${esc(r.n)}" aria-label="Tipps von ${esc(r.n)} ansehen${tgL(r.n)}">${esc(r.n)}${tg(r.n)}</button></td><td>${r.e}</td><td>${r.s}</td><td>${r.p}</td></tr>`).join('')}</tbody></table><p class="note">${oN?`Unter jedem Namen steht, wie viele der ${oN} offenen Spiele schon getippt sind. `:''}Tippe auf einen Namen, um die Tipps der schon begonnenen Spiele zu sehen.</p>`:'<p class="empty">Noch macht niemand mit. Sei der Erste!</p>';
 }
 function tPerson(n){
- const t=ts&&ts.alle[n];if(!t)return;const l=tGames().filter(m=>t[m.id]).reverse();
- $('dc').innerHTML=`<div class="dtop"><div><h2 id="dh">${esc(n)}</h2><p>Tipps im Tippspiel</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div>${l.length?l.map(m=>tLine(m,t[m.id])).join(''):'<p class="empty">Noch keine sichtbaren Tipps. Tipps werden erst gezeigt, wenn die Session begonnen hat.</p>'}</div></div>`;
+ const t=ts&&ts.alle[n];if(!t)return;const l=tGames().filter(m=>t[m.id]).reverse(),gi=(ts.getippt||{})[n]||[],op=ts.getippt?tGames().filter(tOpen):[];
+ const oh=op.length?`<h3>Offene Spiele</h3><p class="note">Was getippt wurde, sieht man erst ab Tippschluss.</p>${op.map(m=>`<div class="tm"><div class="tres"><span><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br>${gi.includes(m.id)?'Getippt ✓':'Noch nicht getippt'}</span></div></div>`).join('')}<h3 style="margin-top:14px">Begonnene Spiele</h3>`:'';
+ $('dc').innerHTML=`<div class="dtop"><div><h2 id="dh">${esc(n)}</h2><p>Tipps im Tippspiel</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div>${oh}${l.length?l.map(m=>tLine(m,t[m.id])).join(''):'<p class="empty">Noch keine sichtbaren Tipps. Tipps werden erst gezeigt, wenn die Session begonnen hat.</p>'}</div></div>`;
  try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
 }
 if(TIPP.url){
@@ -668,7 +673,8 @@ if(TIPP.url){
    ts.meine[id]=neu;tMsg[id]={t:'Wird gespeichert …'};vTipp();
    const j=await rpc('tipp_abgeben',{p_token:tu&&tu.token,p_spiel:id,p_x:+x,p_y:+y});
    if(ts.meine[id]===neu){ // sonst wurde schon ein neuerer Tipp angetippt
-    if(j.fehler){if(old)ts.meine[id]=old;else delete ts.meine[id];tMsg[id]={t:'Nicht gespeichert. '+j.fehler,e:1};if(j.abgemeldet){setTu(null);tErr=j.fehler}}else delete tMsg[id];
+    if(j.fehler){if(old)ts.meine[id]=old;else delete ts.meine[id];tMsg[id]={t:'Nicht gespeichert. '+j.fehler,e:1};if(j.abgemeldet){setTu(null);tErr=j.fehler}}
+    else{delete tMsg[id];const g=ts.getippt;if(g&&tu){const l=g[tu.name]||=[];if(!l.includes(id))l.push(id)}} // eigene Zeile in der Tabelle sofort aktualisieren
     vTipp();
    }
   }
