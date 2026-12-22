@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:15:24.702Z",
+ "updated": "2026-12-22T21:11:52.671Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1879,18 +1879,38 @@
   "1-19": {
    "a": "Gary Anderson",
    "b": "Michael Smith",
+   "x": 3,
+   "y": 0,
+   "aa": 98.18,
+   "ab": 89.25,
    "no": 86,
    "ses": [
     "2026-12-22",
     "e",
     2
-   ]
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "txt": "On facing fellow former world champion Anderson in the next round, Smith commented: \"We're two guys who want to get on with it, hit 180s and give the crowd what they want."
   },
   "2-8": {
    "b": "Daryl Gurney"
   },
   "2-9": {
-   "a": "Justin Hood"
+   "a": "Justin Hood",
+   "b": "Gary Anderson"
   },
   "0-40": {
    "a": "Ross Smith",
