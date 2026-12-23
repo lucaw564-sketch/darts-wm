@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:39:34.371Z",
+ "updated": "2026-12-23T20:08:08.566Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -3023,11 +3023,29 @@
   "1-30": {
    "a": "Wessel Nijman",
    "b": "Max Hopp",
+   "x": 0,
+   "y": 3,
+   "aa": 91.32,
+   "ab": 100.64,
    "no": 93,
    "ses": [
     "2026-12-23",
     "e",
     1
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
    ]
   },
   "1-31": {
@@ -3042,6 +3060,9 @@
   },
   "2-14": {
    "b": "Ryan Joyce"
+  },
+  "2-15": {
+   "a": "Max Hopp"
   }
  },
  "hc": {
