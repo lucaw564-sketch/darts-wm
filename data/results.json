@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:14:49.832Z",
+ "updated": "2026-12-23T15:09:46.422Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2933,11 +2933,29 @@
   "1-29": {
    "a": "Ryan Joyce",
    "b": "Nitin Kumar",
+   "x": 3,
+   "y": 0,
+   "aa": 88.82,
+   "ab": 78.84,
    "no": 90,
    "ses": [
     "2026-12-23",
     "a",
     2
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "1-30": {
@@ -2959,6 +2977,9 @@
     "e",
     4
    ]
+  },
+  "2-14": {
+   "b": "Ryan Joyce"
   }
  },
  "hc": {
