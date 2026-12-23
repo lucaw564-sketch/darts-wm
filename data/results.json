@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:30:13.155Z",
+ "updated": "2026-12-23T22:14:43.385Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -3008,11 +3008,33 @@
   "1-28": {
    "a": "Michael van Gerwen",
    "b": "Keane Barry",
+   "x": 3,
+   "y": 1,
+   "aa": 97.61,
+   "ab": 99.73,
    "no": 95,
    "ses": [
     "2026-12-23",
     "e",
     3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "1-29": {
@@ -3082,6 +3104,7 @@
    ]
   },
   "2-14": {
+   "a": "Michael van Gerwen",
    "b": "Ryan Joyce"
   },
   "2-15": {
