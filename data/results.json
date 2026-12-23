@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:09:46.422Z",
+ "updated": "2026-12-23T15:58:06.986Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2584,11 +2584,37 @@
   "1-24": {
    "a": "Raymond Smith",
    "b": "Alan Soutar",
+   "x": 2,
+   "y": 3,
+   "aa": 88.7,
+   "ab": 89.35,
    "no": 91,
    "ses": [
     "2026-12-23",
     "a",
     3
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ]
    ]
   },
   "1-25": {
@@ -2644,6 +2670,7 @@
    ]
   },
   "2-12": {
+   "a": "Alan Soutar",
    "b": "Niko Springer"
   },
   "0-56": {
