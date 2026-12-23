@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:47:26.700Z",
+ "updated": "2026-12-23T17:39:34.371Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2668,16 +2668,45 @@
   "1-27": {
    "a": "Luke Woodhouse",
    "b": "Man Lok Leung",
+   "x": 2,
+   "y": 3,
+   "aa": 93.35,
+   "ab": 92.84,
    "no": 92,
    "ses": [
     "2026-12-23",
     "a",
     4
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     4
+    ]
    ]
   },
   "2-12": {
    "a": "Alan Soutar",
    "b": "Niko Springer"
+  },
+  "2-13": {
+   "b": "Man Lok Leung"
   },
   "0-56": {
    "a": "Michael van Gerwen",
