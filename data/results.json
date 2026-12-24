@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:56:03.780Z",
+ "updated": "2026-12-24T00:15:50.350Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -382,11 +382,23 @@
   },
   "2-0": {
    "a": "Luke Littler",
-   "b": "Scott Williams"
+   "b": "Scott Williams",
+   "no": 102,
+   "ses": [
+    "2026-12-27",
+    "e",
+    3
+   ]
   },
   "2-1": {
    "a": "Cor Dekker",
-   "b": "Kevin Doets"
+   "b": "Kevin Doets",
+   "no": 98,
+   "ses": [
+    "2026-12-27",
+    "a",
+    2
+   ]
   },
   "0-8": {
    "a": "James Wade",
@@ -768,11 +780,23 @@
   },
   "2-2": {
    "a": "Beau Greaves",
-   "b": "Jack Drayton"
+   "b": "Jack Drayton",
+   "no": 101,
+   "ses": [
+    "2026-12-27",
+    "e",
+    2
+   ]
   },
   "2-3": {
    "a": "Callan Rydz",
-   "b": "Rob Cross"
+   "b": "Rob Cross",
+   "no": 99,
+   "ses": [
+    "2026-12-27",
+    "a",
+    3
+   ]
   },
   "0-16": {
    "a": "Luke Humphries",
@@ -1162,7 +1186,13 @@
   },
   "2-5": {
    "a": "Adam Gawlas",
-   "b": "Jermaine Wattimena"
+   "b": "Jermaine Wattimena",
+   "no": 97,
+   "ses": [
+    "2026-12-27",
+    "a",
+    1
+   ]
   },
   "0-24": {
    "a": "Jonny Clayton",
@@ -1551,7 +1581,13 @@
   },
   "2-7": {
    "a": "Martin Schindler",
-   "b": "Krzysztof Ratajski"
+   "b": "Krzysztof Ratajski",
+   "no": 100,
+   "ses": [
+    "2026-12-27",
+    "e",
+    1
+   ]
   },
   "0-32": {
    "a": "Gian van Veen",
