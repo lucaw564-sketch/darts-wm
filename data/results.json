@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:39:00.436Z",
+ "updated": "2026-12-24T13:24:34.718Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -378,7 +378,7 @@
      1
     ]
    ],
-   "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1.\n\n\nthumb|[[Kevin Doets (pictured) hit 13 maximums (180s) against Connor Scutt, the most in a World Championship second-round match.]]\nThe second round (best of five sets) is taking place from 20 to 23 December 2026. Kevin Doets hit 13 maximums, the most in a World Championship second-round match, and missed double 12 for a nine-dart finish during his 3–1 win against Connor Scutt."
+   "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1.\n\n\nthumb|[[Kevin Doets (pictured) hit 13 maximums (180s) against Connor Scutt, the most in a World Championship second-round match.]]\nThe second round (best of five sets) took place from 20 to 23 December 2026. Kevin Doets hit 13 maximums, the most in a World Championship second-round match, and missed double 12 for a nine-dart finish during his 3–1 win against Connor Scutt."
   },
   "2-0": {
    "a": "Luke Littler",
@@ -1873,7 +1873,7 @@
      2
     ]
    ],
-   "txt": "Gian van Veen averaged 103.64 in a 3–0 victory over Henry Coates, winning all three sets in deciding legs."
+   "txt": "Rydz subsequently secured a 3–1 victory to eliminate the ninth seed.\n\nthumb|[[Justin Hood (darts player)|Justin Hood (pictured) eliminated 15th seed Danny Noppert from the tournament for the second straight year.]]\nGian van Veen averaged 103.64 in a 3–0 victory over Henry Coates, winning all three sets in deciding legs."
   },
   "1-17": {
    "a": "Daryl Gurney",
@@ -1943,7 +1943,7 @@
      3
     ]
    ],
-   "txt": "In a rematch of their meeting the previous year, 2026 quarter-finalist Justin Hood hit a 167 checkout before earning his second straight win against Danny Noppert, defeating the 15th seed 3–1."
+   "txt": "Rydz subsequently secured a 3–1 victory to eliminate the ninth seed.\n\nthumb|[[Justin Hood (darts player)|Justin Hood (pictured) eliminated 15th seed Danny Noppert from the tournament for the second straight year.]]\nGian van Veen averaged 103.64 in a 3–0 victory over Henry Coates, winning all three sets in deciding legs. In a rematch of their meeting the previous year, 2026 quarter-finalist Justin Hood hit a 167 checkout before earning his second straight win against Danny Noppert, defeating the 15th seed 3–1."
   },
   "1-19": {
    "a": "Gary Anderson",
@@ -2628,7 +2628,7 @@
      2
     ]
    ],
-   "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1.\n\n\nthumb|[[Kevin Doets (pictured) hit 13 maximums (180s) against Connor Scutt, the most in a World Championship second-round match.]]\nThe second round (best of five sets) is taking place from 20 to 23 December 2026."
+   "txt": "Luke Woodhouse was victorious in the final match of the first round, defeating Ben Robb 3–1.\n\n\nthumb|[[Kevin Doets (pictured) hit 13 maximums (180s) against Connor Scutt, the most in a World Championship second-round match.]]\nThe second round (best of five sets) took place from 20 to 23 December 2026."
   },
   "0-55": {
    "a": "Richard Veenstra",
@@ -2693,7 +2693,8 @@
      0,
      3
     ]
-   ]
+   ],
+   "txt": "Alan Soutar progressed to the third round for the first time since 2023 by defeating Raymond Smith 3–2."
   },
   "1-25": {
    "a": "Niko Springer",
@@ -2725,7 +2726,8 @@
      3,
      2
     ]
-   ]
+   ],
+   "txt": "Niko Springer converted a 135 finish on the bullseye to complete a 3–1 victory over Ryuta Arihara, while Ryan Joyce beat Nitin Kumar 3–0."
   },
   "1-26": {
    "a": "Ryan Searle",
@@ -2757,7 +2759,8 @@
      1,
      3
     ]
-   ]
+   ],
+   "txt": "Cam Crabtree continued his run by eliminating 14th seed Ryan Searle, while Dave Chisnall defeated 22nd seed Damon Heta, both by scorelines of 3–1."
   },
   "1-27": {
    "a": "Luke Woodhouse",
@@ -2793,7 +2796,8 @@
      2,
      4
     ]
-   ]
+   ],
+   "txt": "Man Lok Leung overcame a tie-break situation to beat Luke Woodhouse 3–2, making him the only Asian player remaining in the tournament and the first player from Hong Kong to reach the last 32."
   },
   "2-12": {
    "a": "Alan Soutar",
@@ -3119,7 +3123,8 @@
      3,
      2
     ]
-   ]
+   ],
+   "txt": "Despite a 99.73 average and four checkouts over 100 from Keane Barry, Michael van Gerwen advanced to the next round with a 3–1 win."
   },
   "1-29": {
    "a": "Ryan Joyce",
@@ -3147,7 +3152,8 @@
      3,
      2
     ]
-   ]
+   ],
+   "txt": "Niko Springer converted a 135 finish on the bullseye to complete a 3–1 victory over Ryuta Arihara, while Ryan Joyce beat Nitin Kumar 3–0."
   },
   "1-30": {
    "a": "Wessel Nijman",
@@ -3175,7 +3181,8 @@
      1,
      3
     ]
-   ]
+   ],
+   "txt": "Max Hopp averaged 100.64 as he defeated Wessel Nijman 3–0 to reach the third round for the first time since 2020, with 11th seed Nijman suffering his third straight second-round loss."
   },
   "1-31": {
    "a": "Damon Heta",
@@ -3207,7 +3214,8 @@
      2,
      3
     ]
-   ]
+   ],
+   "txt": "Cam Crabtree continued his run by eliminating 14th seed Ryan Searle, while Dave Chisnall defeated 22nd seed Damon Heta, both by scorelines of 3–1."
   },
   "2-14": {
    "a": "Michael van Gerwen",
