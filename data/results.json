@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:07:46.809Z",
+ "updated": "2026-12-28T22:52:57.782Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2231,12 +2231,47 @@
   "2-8": {
    "a": "Gian van Veen",
    "b": "Daryl Gurney",
+   "x": 3,
+   "y": 4,
+   "aa": 94.83,
+   "ab": 96.36,
    "no": 108,
    "ses": [
     "2026-12-28",
     "e",
     3
-   ]
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "txt": "\"It doesn't matter even if it went set for set, but from 2–0 down against a quality operator like Mensur and with my new darts, I'm really proud of myself,\" reflected Gurney, who progressed to a match with Van Veen in the third round."
   },
   "2-9": {
    "a": "Justin Hood",
@@ -2275,6 +2310,7 @@
    ]
   },
   "3-4": {
+   "a": "Daryl Gurney",
    "b": "Gary Anderson"
   },
   "0-40": {
