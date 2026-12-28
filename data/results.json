@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:33:11.944Z",
+ "updated": "2026-12-28T21:20:42.184Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1315,6 +1315,10 @@
   "2-4": {
    "a": "Luke Humphries",
    "b": "Ritchie Edhouse",
+   "x": 4,
+   "y": 0,
+   "aa": 102.32,
+   "ab": 93.72,
    "no": 107,
    "ses": [
     "2026-12-28",
@@ -1364,6 +1368,7 @@
    "txt": "Jermaine Wattimena defeated Adam Gawlas 4–2 to reach the last 16 for the first time, while Cor Dekker upset Kevin Doets in a 4–1 victory to progress to a tie with Littler in the next round."
   },
   "3-2": {
+   "a": "Luke Humphries",
    "b": "Jermaine Wattimena"
   },
   "0-24": {
