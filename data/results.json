@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:20:42.184Z",
+ "updated": "2026-12-28T22:07:46.809Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -419,7 +419,7 @@
      2
     ]
    ],
-   "txt": "Scott Williams hit nine of his 15 attempts at double in a 3–0 win over 32nd seed Joe Cullen to ensure a meeting with Littler in the next round. Luke Littler lost his first set of the tournament after dropping the opening set against Scott Williams, who won it with a 161 checkout. Littler bounced back to lead 3–1 and while Williams claimed the fifth set, Littler converted an 85 checkout in the deciding leg of the sixth set to win 4–2."
+   "txt": "Scott Williams hit nine of his 15 attempts at double in a 3–0 win over 32nd seed Joe Cullen to ensure a meeting with Littler in the next round. Luke Littler lost his first set of the tournament when dropping the opening set against Scott Williams, who won it with a 161 checkout. Littler bounced back to lead 3–1 and while Williams claimed the fifth set, Littler converted an 85 checkout in the deciding leg of the sixth set to win 4–2."
   },
   "2-1": {
    "a": "Cor Dekker",
@@ -1324,6 +1324,24 @@
     "2026-12-28",
     "e",
     2
+   ],
+   "sets": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
    ]
   },
   "2-5": {
