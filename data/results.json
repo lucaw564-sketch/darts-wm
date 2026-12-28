@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:33:21.129Z",
+ "updated": "2026-12-28T15:29:05.439Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -460,7 +460,13 @@
   },
   "3-0": {
    "a": "Luke Littler",
-   "b": "Cor Dekker"
+   "b": "Cor Dekker",
+   "no": 114,
+   "ses": [
+    "2026-12-29",
+    "e",
+    3
+   ]
   },
   "0-8": {
    "a": "James Wade",
@@ -916,7 +922,13 @@
   },
   "3-1": {
    "a": "Beau Greaves",
-   "b": "Rob Cross"
+   "b": "Rob Cross",
+   "no": 113,
+   "ses": [
+    "2026-12-29",
+    "e",
+    2
+   ]
   },
   "0-16": {
    "a": "Luke Humphries",
@@ -1738,6 +1750,10 @@
   "2-6": {
    "a": "Archie Self",
    "b": "Andrew Gilding",
+   "x": 2,
+   "y": 4,
+   "aa": 92.19,
+   "ab": 96.64,
    "no": 104,
    "ses": [
     "2026-12-28",
@@ -1787,6 +1803,7 @@
    "txt": "By the end of the second round, 15 of the 32 seeds had been eliminated, and nine of the world's top 16 failed to reach the third round.\n\n\nthumb|[[Martin Schindler (pictured in 2024) hit a nine-dart finish during his third-round win over Krzysztof Ratajski.]]\nThe third round (best of seven sets) is taking place from 27 to 29 December 2026. Martin Schindler hit a 164 finish in the opening set of his match with Krzysztof Ratajski, but Ratajski hit a 139 finish to go 1–0 ahead."
   },
   "3-3": {
+   "a": "Andrew Gilding",
    "b": "Martin Schindler"
   },
   "0-32": {
