@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:36:09.572Z",
+ "updated": "2026-12-29T14:28:17.710Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -3191,15 +3191,46 @@
   "2-13": {
    "a": "Cam Crabtree",
    "b": "Man Lok Leung",
+   "x": 4,
+   "y": 2,
+   "aa": 93.58,
+   "ab": 88.53,
    "no": 109,
    "ses": [
     "2026-12-29",
     "a",
     1
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
    ]
   },
   "3-6": {
-   "a": "Alan Soutar"
+   "a": "Alan Soutar",
+   "b": "Cam Crabtree"
   },
   "0-56": {
    "a": "Michael van Gerwen",
