@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:25:13.345Z",
+ "updated": "2026-12-29T22:06:16.010Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -923,11 +923,41 @@
   "3-1": {
    "a": "Beau Greaves",
    "b": "Rob Cross",
+   "x": 2,
+   "y": 4,
+   "aa": 90.96,
+   "ab": 103.48,
    "no": 113,
    "ses": [
     "2026-12-29",
     "e",
     2
+   ],
+   "sets": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ]
    ]
   },
   "0-16": {
@@ -3758,6 +3788,9 @@
   "3-7": {
    "a": "Ryan Joyce",
    "b": "Dave Chisnall"
+  },
+  "4-0": {
+   "b": "Rob Cross"
   }
  },
  "hc": {
