@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:30:36.593Z",
+ "updated": "2026-12-30T16:28:34.747Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -1919,11 +1919,45 @@
   "3-3": {
    "a": "Andrew Gilding",
    "b": "Martin Schindler",
+   "x": 4,
+   "y": 3,
+   "aa": 92.92,
+   "ab": 94.82,
    "no": 116,
    "ses": [
     "2026-12-30",
     "a",
     2
+   ],
+   "sets": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
    ]
   },
   "0-32": {
@@ -3875,6 +3909,9 @@
   "4-0": {
    "a": "Luke Littler",
    "b": "Rob Cross"
+  },
+  "4-1": {
+   "b": "Andrew Gilding"
   },
   "4-3": {
    "a": "Alan Soutar"
