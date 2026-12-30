@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:17:50.150Z",
+ "updated": "2026-12-30T20:41:52.461Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -2901,11 +2901,41 @@
   "3-5": {
    "a": "Ross Smith",
    "b": "Stephen Bunting",
+   "x": 4,
+   "y": 2,
+   "aa": 95.08,
+   "ab": 95.38,
    "no": 118,
    "ses": [
     "2026-12-30",
     "e",
     1
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
    ]
   },
   "0-48": {
@@ -3937,7 +3967,8 @@
    "b": "Andrew Gilding"
   },
   "4-2": {
-   "a": "Gary Anderson"
+   "a": "Gary Anderson",
+   "b": "Ross Smith"
   },
   "4-3": {
    "a": "Alan Soutar"
@@ -3952,7 +3983,8 @@
    "Ricky Evans",
    "Martin Schindler",
    "Rob Cross",
-   "Daryl Gurney"
+   "Daryl Gurney",
+   "Ross Smith"
   ]
  }
 }
