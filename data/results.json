@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:21:01.612Z",
+ "updated": "2026-12-30T14:37:36.350Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -3339,11 +3339,45 @@
   "3-6": {
    "a": "Alan Soutar",
    "b": "Cam Crabtree",
+   "x": 4,
+   "y": 3,
+   "aa": 91.04,
+   "ab": 96.92,
    "no": 115,
    "ses": [
     "2026-12-30",
     "a",
     1
+   ],
+   "sets": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     1
+    ]
    ]
   },
   "0-56": {
@@ -3837,6 +3871,9 @@
   "4-0": {
    "a": "Luke Littler",
    "b": "Rob Cross"
+  },
+  "4-3": {
+   "a": "Alan Soutar"
   }
  },
  "hc": {
