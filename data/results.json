@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:09:57.968Z",
+ "updated": "2026-12-31T00:04:55.158Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -3978,27 +3978,86 @@
   "3-7": {
    "a": "Ryan Joyce",
    "b": "Dave Chisnall",
+   "x": 4,
+   "y": 3,
+   "aa": 94.66,
+   "ab": 92.2,
    "no": 120,
    "ses": [
     "2026-12-30",
     "e",
     3
+   ],
+   "sets": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     3
+    ]
    ]
   },
   "4-0": {
    "a": "Luke Littler",
-   "b": "Rob Cross"
+   "b": "Rob Cross",
+   "no": 124,
+   "ses": [
+    "2027-01-01",
+    "e",
+    2
+   ]
   },
   "4-1": {
    "a": "Luke Humphries",
-   "b": "Andrew Gilding"
+   "b": "Andrew Gilding",
+   "no": 123,
+   "ses": [
+    "2027-01-01",
+    "e",
+    1
+   ]
   },
   "4-2": {
    "a": "Gary Anderson",
-   "b": "Ross Smith"
+   "b": "Ross Smith",
+   "no": 122,
+   "ses": [
+    "2027-01-01",
+    "a",
+    2
+   ]
   },
   "4-3": {
-   "a": "Alan Soutar"
+   "a": "Alan Soutar",
+   "b": "Ryan Joyce",
+   "no": 121,
+   "ses": [
+    "2027-01-01",
+    "a",
+    1
+   ]
   }
  },
  "hc": {
