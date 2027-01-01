@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:24:25.635Z",
+ "updated": "2027-01-01T16:14:48.301Z",
  "source": "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
  "matches": {
   "0-0": {
@@ -4048,12 +4048,17 @@
   "4-2": {
    "a": "Gary Anderson",
    "b": "Ross Smith",
+   "x": 2,
+   "y": 5,
+   "aa": 99.71,
+   "ab": 102.47,
    "no": 122,
    "ses": [
     "2027-01-01",
     "a",
     2
-   ]
+   ],
+   "txt": "On facing fellow former world champion Anderson in the next round, Smith commented: \"We're two guys who want to get on with it, hit 180s and give the crowd what they want. Gary Anderson, celebrating his 56th birthday, lost a single leg on his way to a 3–0 win over Michael Smith, who missed 15 of 16 doubles."
   },
   "4-3": {
    "a": "Alan Soutar",
@@ -4096,6 +4101,7 @@
    ]
   },
   "5-1": {
+   "a": "Ross Smith",
    "b": "Ryan Joyce"
   }
  },
