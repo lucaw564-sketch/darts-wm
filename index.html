@@ -665,7 +665,7 @@ function pushUi(){const b=$('tpush');if(!b||!TIPP.push)return;b.hidden=!pushGeht
 const hoechstens=(p,ms,f)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new Error(f)),ms))]);
 const pushAbo=async()=>(await hoechstens(navigator.serviceWorker.ready,10000,'sw')).pushManager;
 async function pushEin(){
- if(!pushGeht())return istIOS()?'Auf dem iPhone geht das nur in der installierten App: in Safari auf Teilen tippen, „Zum Home-Bildschirm“ wählen, die App dort öffnen, anmelden und dann hier einschalten.':'Dieser Browser kann keine Benachrichtigungen.';
+ if(!pushGeht())return istIOS()?navigator.standalone?'Dafür braucht dein iPhone mindestens iOS 16.4. Ein Update findest du in den Einstellungen unter „Allgemein“, „Softwareupdate“.':'Auf dem iPhone geht das nur in der installierten App: in Safari auf Teilen tippen, „Zum Home-Bildschirm“ wählen, die App dort öffnen, anmelden und dann hier einschalten.':'Dieser Browser kann keine Benachrichtigungen.';
  const r=await Notification.requestPermission();
  if(r!=='granted')return 'Benachrichtigungen sind für diese App nicht erlaubt. Du kannst sie in den Einstellungen deines Handys oder Browsers freigeben.';
  const z=tu,pm=await pushAbo(),k=Uint8Array.from(atob(TIPP.push.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -798,7 +798,13 @@ $('instBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.pro
 $('instX').addEventListener('click',()=>{ib.hidden=true;try{localStorage.setItem('dwm27-nohint','1')}catch(e){}});
 let nohint=false;try{nohint=!!localStorage.getItem('dwm27-nohint')}catch(e){}
 if(!standalone&&!nohint&&/iPhone|iPad|iPod/.test(navigator.userAgent)){$('instTxt').textContent='Als App speichern: unten auf Teilen tippen, dann „Zum Home-Bildschirm“.';ib.hidden=false}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ // Neue App-Version: von selbst holen und neu laden, aber nicht mitten in einer Eingabe
+ const sw=navigator.serviceWorker;let alt=!!sw.controller,neu=false;
+ const frisch=()=>{if(neu&&!$('dlg').open&&!$('tpush')?.disabled&&![...document.querySelectorAll('#v-tippspiel input')].some(i=>i.value)){neu=false;location.reload()}};
+ sw.addEventListener('controllerchange',()=>{if(alt)neu=true;alt=true;frisch()});
+ sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){frisch();r.update().catch(()=>{})}})).catch(()=>{});
+}
 }
 </script>
 </body>
