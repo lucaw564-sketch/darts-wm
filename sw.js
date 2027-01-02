@@ -1,5 +1,5 @@
 // Offline-Speicher: App-Dateien aus dem Cache, Ergebnisse immer frisch aus dem Netz
-const CACHE = 'dwm27-v7';
+const CACHE = 'dwm27-v8';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'data/results.json', 'js/wiki.js'];
 
 self.addEventListener('install', e => {
@@ -38,4 +38,24 @@ self.addEventListener('fetch', e => {
     }
     return r;
   })));
+});
+
+// Benachrichtigungen vom Tippspiel
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch { /* Standardtext */ }
+  e.waitUntil(self.registration.showNotification(d.titel || 'Darts-WM Tippspiel', {
+    body: d.text || 'Es gibt etwas Neues im Tippspiel.', tag: d.tag || 'tippspiel', lang: 'de',
+    icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const ziel = new URL('./#tippspiel', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async cs => {
+    const c = cs.find(x => x.url.startsWith(self.registration.scope));
+    if (!c) return self.clients.openWindow(ziel);
+    await c.navigate(ziel).catch(() => {});
+    return c.focus();
+  }));
 });

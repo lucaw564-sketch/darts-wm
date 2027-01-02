@@ -264,7 +264,7 @@ a{color:var(--redt)}
    <div class="card"><h3>So funktioniert es</h3>
     <p>Genaues Ergebnis: <b>3 Punkte</b>. Nur der Sieger richtig: <b>1 Punkt</b>. Bei gleichen Punkten zählt, wer mehr genaue Ergebnisse hat.</p>
     <p>Tippen kannst du, sobald die Paarung feststeht. Ändern geht, bis die Session beginnt, also meist 13:30 oder 20:00 Uhr. Steht die Uhrzeit noch nicht fest, endet das Tippen spätestens zum Beginn der Runde. Erst danach sehen alle deinen Tipp. Einsteigen geht jederzeit, verpasste Spiele zählen 0 Punkte.</p>
-    <p class="note">Nur zum Spaß, ohne Einsatz und ohne Gewinne. Gespeichert werden dein Benutzername, dein Passwort (verschlüsselt) und deine Tipps. Name und Punkte sehen alle in der Tabelle, nimm also am besten einen Spitznamen. Mit „Konto löschen“ ist alles wieder weg.</p></div>
+    <p class="note">Nur zum Spaß, ohne Einsatz und ohne Gewinne. Gespeichert werden dein Benutzername, dein Passwort (verschlüsselt) und deine Tipps, mit Benachrichtigungen auch die Push-Adresse deines Geräts. Name und Punkte sehen alle in der Tabelle, nimm also am besten einen Spitznamen. Mit „Konto löschen“ ist alles wieder weg.</p></div>
   </div>
  </div>
 </section>
@@ -566,7 +566,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 // Navigation
 // Zugang zur Tippspiel-Datenbank (Supabase). Der Schlüssel ist der öffentliche („publishable“/„anon“) und darf hier stehen.
 // Solange url leer ist, bleibt das Tippspiel in der App unsichtbar.
-const TIPP={url:'https://siesumtdkgnwnjylxzaf.supabase.co',key:'sb_publishable_rZJx6Z_fm6dXCJrKeCc-Ew_PXApUpB9'};
+const TIPP={url:'https://siesumtdkgnwnjylxzaf.supabase.co',key:'sb_publishable_rZJx6Z_fm6dXCJrKeCc-Ew_PXApUpB9',push:'BOmjzxVXyHcN7Wv6VJDSqx0URuWeC9UJDzedfe-20grvz1YNnIcrYYXTqPYBNCTQtKmq4b-u7T-GZPXQI-ofwMU'};
 const VIEWS=['spieltage','turnierbaum','statistik','spieler'].concat(TIPP.url?['tippspiel']:[]);
 const RENDER={spieltage:vDays,turnierbaum:vBaum,statistik:vStat,spieler:vSpieler,tippspiel:()=>vTipp()};
 const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'spieltage'};
@@ -613,10 +613,11 @@ const ptsTag=p=>p==null?'':`<span class="pts p${p}">${p} ${p===1?'Punkt':'Punkte
 const tLine=(m,t)=>`<div class="tm"><div class="tmh"><span>${tRN(m.r)}</span><span>${played(m)?'Endstand '+m.x+':'+m.y:'läuft oder Ergebnis folgt'}</span></div><div class="tres"><span><b>${esc(pa(m).n)} – ${esc(pb(m).n)}</b><br>${t?'Tipp: '+t[0]+':'+t[1]:'Kein Tipp'}</span>${ptsTag(tPts(t,m))}</div></div>`;
 function tKonto(){
  const k=tu?'u'+tu.name:'g'+tMode;if(k===tKey)return;tKey=k; // Eingaben beim Aktualisieren nicht löschen
- $('tk').innerHTML=tu?`<h3>Hallo ${esc(tu.name)}!</h3><p id="trang"></p><div class="bar"><button type="button" class="btn" data-t="teilen">Freunde einladen</button><button type="button" class="chip" data-t="tab">Zur Tabelle</button><button type="button" class="chip" data-t="ab">Abmelden</button><button type="button" class="chip" data-t="weg">Konto löschen</button></div><p class="note" id="tinfo" role="status"></p>`
+ $('tk').innerHTML=tu?`<h3>Hallo ${esc(tu.name)}!</h3><p id="trang"></p><div class="bar"><button type="button" class="btn" data-t="teilen">Freunde einladen</button><button type="button" class="chip" data-t="tab">Zur Tabelle</button><button type="button" class="chip" data-t="push" id="tpush" hidden></button><button type="button" class="chip" data-t="ab">Abmelden</button><button type="button" class="chip" data-t="weg">Konto löschen</button></div><p class="note" id="tinfo" role="status"></p>`
  :`<h3>Mitmachen</h3><div class="bar" style="margin-top:10px"><button type="button" class="chip" data-tm="neu" aria-pressed="${tMode==='neu'}">Neuer Benutzer</button><button type="button" class="chip" data-tm="alt" aria-pressed="${tMode==='alt'}">Anmelden</button></div>
  <form class="tform" id="tf"><label>Benutzername<input name="n" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Passwort (mindestens 6 Zeichen)<input name="p" type="password" required minlength="6" maxlength="50" autocomplete="${tMode==='neu'?'new-password':'current-password'}"></label><p class="err" id="tferr" role="alert" hidden></p><button class="btn">${tMode==='neu'?'Benutzer erstellen':'Anmelden'}</button></form>
  ${tMode==='neu'?'<p class="note">Merk dir dein Passwort gut: Es lässt sich nicht zurücksetzen. Nimm keines, das du woanders benutzt.</p>':''}`;
+ pushUi();
 }
 function vTipp(){
  if(!TIPP.url)return;
@@ -656,6 +657,27 @@ function tPerson(n){
  $('dc').innerHTML=`<div class="dtop"><div><h2 id="dh">${esc(n)}</h2><p>Tipps im Tippspiel</p></div><button type="button" data-x aria-label="Schließen">×</button></div><div class="dbody"><div>${oh}${l.length?l.map(m=>tLine(m,t[m.id])).join(''):'<p class="empty">Noch keine sichtbaren Tipps. Tipps werden erst gezeigt, wenn die Session begonnen hat.</p>'}</div></div>`;
  try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
 }
+// Benachrichtigungen: Erinnerung vor Tippschluss und neue Paarungen
+const PUSHK='dwm27-push',pushAn=()=>{try{return !!tu&&localStorage.getItem(PUSHK)===tu.name}catch(e){return false}},setPush=v=>{try{v?localStorage.setItem(PUSHK,v):localStorage.removeItem(PUSHK)}catch(e){}};
+const pushGeht=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const istIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function pushUi(){const b=$('tpush');if(!b||!TIPP.push)return;b.hidden=!pushGeht()&&!istIOS();b.textContent=pushAn()?'Benachrichtigungen ausschalten':'Benachrichtigungen einschalten'}
+const hoechstens=(p,ms,f)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(new Error(f)),ms))]);
+const pushAbo=async()=>(await hoechstens(navigator.serviceWorker.ready,10000,'sw')).pushManager;
+async function pushEin(){
+ if(!pushGeht())return istIOS()?'Auf dem iPhone geht das nur in der installierten App: in Safari auf Teilen tippen, „Zum Home-Bildschirm“ wählen, die App dort öffnen, anmelden und dann hier einschalten.':'Dieser Browser kann keine Benachrichtigungen.';
+ const r=await Notification.requestPermission();
+ if(r!=='granted')return 'Benachrichtigungen sind für diese App nicht erlaubt. Du kannst sie in den Einstellungen deines Handys oder Browsers freigeben.';
+ const z=tu,pm=await pushAbo(),k=Uint8Array.from(atob(TIPP.push.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const s=(await hoechstens(pm.subscribe({userVisibleOnly:true,applicationServerKey:k}),20000,'abo')).toJSON();
+ const j=await rpc('tipp_push_an',{p_token:z.token,p_endpoint:s.endpoint,p_p256dh:s.keys.p256dh,p_auth:s.keys.auth});
+ if(j.fehler)return j.fehler;
+ setPush(z.name);return 'Eingeschaltet. In etwa einer Minute kommt eine Nachricht zur Bestätigung.';
+}
+async function pushWeg(z){ // z = Benutzer, dessen Gerät abgemeldet wird
+ setPush(null);if(!pushGeht())return;
+ try{const s=await (await pushAbo()).getSubscription();if(!s)return;await rpc('tipp_push_aus',{p_token:z.token,p_endpoint:s.endpoint});await s.unsubscribe()}catch(e){}
+}
 if(TIPP.url){
  $('tnav').hidden=false;
  $('v-tippspiel').addEventListener('submit',async e=>{
@@ -680,12 +702,16 @@ if(TIPP.url){
   }
   else if(d.t==='teilen'){const u=location.origin+location.pathname+'#tippspiel',x={title:'Darts-WM Tippspiel',text:'Mach mit beim Tippspiel zur Darts-WM!',url:u};
    if(navigator.share)navigator.share(x).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{$('tinfo').textContent='Link kopiert.'},()=>{$('tinfo').textContent=u})}
+  else if(d.t==='push'){
+   b.disabled=true;let x;
+   try{if(pushAn()){await pushWeg(tu);x='Ausgeschaltet.'}else x=await pushEin()}catch(e){x='Das hat nicht geklappt. Bitte schließe die App, öffne sie neu und versuche es noch einmal.'}
+   b.disabled=false;pushUi();if($('tinfo'))$('tinfo').textContent=x}
   else if(d.t==='tab')$('ttab').parentElement.scrollIntoView({block:'start'});
-  else if(d.t==='ab'){const z=tu.token;setTu(null);tMode='alt';tMsg={};vTipp();rpc('tipp_abmelden',{p_token:z}).then(tSync)}
+  else if(d.t==='ab'){const z=tu,p=pushAn();setTu(null);tMode='alt';tMsg={};vTipp();if(p)await pushWeg(z);rpc('tipp_abmelden',{p_token:z.token}).then(tSync)}
   else if(d.t==='weg'){
    if(!d.ok){d.ok=1;b.textContent='Wirklich löschen?';$('tinfo').textContent='Dein Benutzer und alle deine Tipps werden endgültig gelöscht.';return}
    const j=await rpc('tipp_loeschen',{p_token:tu.token});if(j.fehler&&!j.abgemeldet){$('tinfo').textContent=j.fehler;return}
-   setTu(null);tMode='neu';tMsg={};vTipp();tSync()}
+   const z=tu,p=pushAn();setTu(null);tMode='neu';tMsg={};vTipp();tSync();if(p)pushWeg(z)}
  });
  addEventListener('hashchange',()=>{if(cur()==='tippspiel')tSync()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur()==='tippspiel')tSync()});
