@@ -3,6 +3,7 @@
 
 create table if not exists tipp.einstellung (name text primary key, wert text not null);
 insert into tipp.einstellung values ('push_url', 'https://siesumtdkgnwnjylxzaf.supabase.co/functions/v1/push'),
+  ('push_anon', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpZXN1bXRka2dud25qeWx4emFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTE3MjYsImV4cCI6MjExMzM2NzcyNn0.TepkF_1JtbGbeSjWBaLXdGuf4qyir62pKf08PYcLZoo'), -- öffentlicher anon-Schlüssel, darf jeder kennen
   ('push_zugang', encode(extensions.gen_random_bytes(32), 'hex')) on conflict do nothing;
 create table if not exists tipp.geraet (
   id bigint generated always as identity primary key,
@@ -33,7 +34,8 @@ begin
   perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MS', '20000');
   select h.status, h.content into st, inhalt from extensions.http(('POST',
     (select wert from tipp.einstellung where name = 'push_url'),
-    array[extensions.http_header('x-zugang', schl)],
+    array[extensions.http_header('x-zugang', schl), extensions.http_header('Authorization', 'Bearer ' ||
+      (select wert from tipp.einstellung where name = 'push_anon'))],
     'application/json', p::text)::extensions.http_request) h;
   if st <> 200 then raise exception 'push antwortet mit %: %', st, left(inhalt, 200); end if;
   return inhalt::jsonb;

@@ -15,3 +15,10 @@ Dafür ist Supabase vorgesehen (kostenloser Tarif reicht).
 
 - Benutzer entfernen (z. B. wegen eines unpassenden Namens), im SQL Editor: `delete from tipp.benutzer where name = 'NAME';`
 - Nach der WM alles löschen: das Supabase-Projekt löschen.
+
+## Benachrichtigungen
+
+Eingerichtet mit `benachrichtigung.sql` (nach `datenbank.sql` ausführen) und der Edge Function `push` (Inhalt: `push.js`).
+Die Reihenfolge steht am Ende von `benachrichtigung.sql`. „Verify JWT“ bleibt bei der Funktion eingeschaltet.
+
+Ganz abschalten: im SQL Editor `select cron.unschedule('tippspiel-melden');` ausführen.
